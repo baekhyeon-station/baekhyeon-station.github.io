@@ -531,6 +531,13 @@
   main { padding-bottom: 72px; }
   .foi-wrap { position: relative; } .foi-wrap .copy { position: absolute; top: 0; right: 0; background: var(--bg); }
   pre.foi { padding-right: 48px; }
+  .cycle svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 16px auto 4px; }
+  .cmp-wrap { overflow-x: auto; margin-top: 14px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 520px; }
+  table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+  table.cmp thead th { font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--ink); }
+  table.cmp tbody th { white-space: nowrap; font-weight: 750; }
+  table.cmp td.bad { box-shadow: inset 3px 0 0 var(--stop); padding-left: 12px; }
 </style>
 </head>
 <body>
@@ -814,6 +821,60 @@
     <p class="lede" style="margin-bottom:10px">판단하지 않고 누가 무엇을 말했는지만 옮깁니다.</p>
     <div class="seg" id="claim-seg" role="group" aria-label="발언 주체 선택"></div>
     <div class="card quote" id="claim-box"></div>
+  </div>
+
+  <div class="block">
+    <h3>서로 물려 있는 순서 <span class="tag t-an">해석</span></h3>
+    <p style="margin:0">각자 다른 쪽이 먼저 정해지기를 기다립니다. "국토부 승인이 나야 설계할 수 있다"고 말한 쪽은 없습니다. 민간은 오히려 "건축설계는 어떤 방식으로든 즉시 발주해야 한다"는 입장입니다.</p>
+    <div class="cycle">
+      <svg viewBox="0 0 360 250" role="img" aria-label="역 조사, 건물 설계, 역 신설 여부가 서로를 기다리는 순환 구조">
+        <rect x="120" y="10" width="120" height="52" rx="8" class="box-pub"/>
+        <text x="180" y="32" text-anchor="middle" font-size="13" font-weight="800" class="t-pub">역 조사</text>
+        <text x="180" y="50" text-anchor="middle" font-size="10.5" class="t-muted">성남시 · 2026-02 정지</text>
+        <rect x="226" y="170" width="126" height="52" rx="8" class="box"/>
+        <text x="289" y="192" text-anchor="middle" font-size="13" font-weight="800">건물 설계</text>
+        <text x="289" y="210" text-anchor="middle" font-size="10.5" class="t-muted">PFV · 발주 3회 부결</text>
+        <rect x="8" y="170" width="126" height="52" rx="8" class="box"/>
+        <text x="71" y="192" text-anchor="middle" font-size="13" font-weight="800">역 신설 여부</text>
+        <text x="71" y="210" text-anchor="middle" font-size="10.5" class="t-muted">B/C · 국토부</text>
+        <path d="M232,64 L276,166" class="edge" marker-end="url(#ah)"/>
+        <path d="M224,196 L138,196" class="edge" marker-end="url(#ah)"/>
+        <path d="M84,166 L128,64" class="edge" marker-end="url(#ah)"/>
+        <text x="262" y="104" font-size="10.5" class="t-muted">건물 계획이</text><text x="262" y="118" font-size="10.5" class="t-muted">바뀌길 기다림</text>
+        <text x="181" y="240" text-anchor="middle" font-size="10.5" class="t-muted">역 공간을 넣을지 모름</text>
+        <text x="98" y="104" text-anchor="end" font-size="10.5" class="t-muted">조사가 끝나야</text><text x="98" y="118" text-anchor="end" font-size="10.5" class="t-muted">판단</text>
+        <text x="180" y="138" text-anchor="middle" font-size="11" font-weight="700" class="t-stop">민간: 역·아레나 미정</text>
+        <text x="180" y="154" text-anchor="middle" font-size="11" class="t-stop">→ 공사비·토지계약 못 정함</text>
+      </svg>
+    </div>
+    <div class="src">화살표는 "기다린다"는 뜻입니다. <a href="https://www.kyeonggi.com/article/20261118580520">경기일보 11-18</a> · <a href="https://www.kyeonggi.com/article/20261118580526">경기일보 11-18</a> · <a href="https://v.daum.net/v/20260212114732760">조사 정지 보도 02-12</a></div>
+  </div>
+
+  <div class="block">
+    <h3>이익 상한이 원인인가</h3>
+    <ul class="tight" style="font-size:15.5px">
+      <li><b>원인으로 보도된 적은 없습니다.</b> 11월 기사들이 꼽는 쟁점은 설계 계약 방식(760억 수의계약 승계냐, 560억 경쟁입찰이냐), PFV 자금조달, 토지매매 선행조건입니다.</li>
+      <li>상한은 법 때문이 아닙니다. 백현은 2022년 개정법(총사업비의 10% 이내) 적용 전 사업이라, 대장동 이후 도개공이 공모에서 스스로 6~10% 상한을 넣었습니다. 6%를 제시하면 만점이었습니다.</li>
+      <li>실시계획인가에서 민간 이익은 공모 때 제시한 이윤율로 묶였고, 초과이익은 시로, 민간 배분 이익의 30.52%는 도개공으로 갑니다.</li>
+      <li>6%에서 30.52%를 환원하면 민간 실효 이윤은 약 4.2%입니다. 공사비가 정해지기 전에 민간이 돈을 넣을 동기가 약하다는 해석은 가능하지만, 그렇게 쓴 보도는 없습니다. <span class="tag t-an">해석</span></li>
+      <li>대장동 직후인 2021-11에는 다른 지역 공모에서 "민간 이윤 제한 탓에 참여를 꺼린다"는 업계 반응이 보도됐습니다.</li>
+    </ul>
+    <div class="src"><a href="https://www.kyeonggi.com/article/20261118580523">경기일보 11-18</a> · <a href="https://www.gukjenews.com/news/articleView.html?idxno=3765385">국제뉴스 11-27</a> · <a href="https://gdtimes.kr/1267109">gdtimes 11-27</a> · <a href="https://www.thebell.co.kr/front/newsview.asp?key=202303081226140160101217">더벨 2023-03</a> · <a href="https://www.mt.co.kr/policy/2026/01/30/2026013013462375828">머니투데이 01-30</a> · <a href="https://m.dnews.co.kr/m_home/view.jsp?idxno=202111081541387330331">대한경제 2021-11</a></div>
+  </div>
+
+  <div class="block">
+    <h3>다른 MICE 사업은</h3>
+    <div class="cmp-wrap"><table class="cmp">
+      <thead><tr><th>사업</th><th>방식</th><th>누가 정하나</th><th>진행</th></tr></thead>
+      <tbody>
+        <tr><th>백현마이스</th><td>민관 PFV (도시개발법)</td><td class="bad">이사회 공공 2 : 민간 2. 한쪽이 반대하면 멈춤</td><td>2026-01 인가 후 설계·토지계약에서 정체</td></tr>
+        <tr><th>잠실 스포츠·MICE</th><td>민간투자 BTO, 공공 지분 없음</td><td>서울시와 사업자가 계약으로 협상</td><td>2021 우선협상 → 협상 160회 → 2026-07 실시협약, 2026-12 착공 목표</td></tr>
+        <tr><th>킨텍스 제3전시장</th><td>국비·지방비 재정사업</td><td>공공 단독</td><td>2025-10 착공, 2028 완공 목표</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin:12px 0 0">잠실도 빠르지 않았습니다. 고금리와 공사비 급등으로 협상에 4년이 걸렸고, 2024-10 총사업비 특례가 생긴 뒤에야 협약이 됐습니다. 차이는 속도보다 <b>막혔을 때 누가 결정하느냐</b>에 있습니다. <span class="tag t-an">해석</span></p>
+    <p style="margin:10px 0 0">역을 개발과 함께 짓는 선례로는 영동대로 복합개발이 있습니다. 서울시가 GTX 삼성역 공사를 위탁받아 지하 개발과 함께 짓습니다. 반면 운행 중인 노선에 지자체가 요청해 새로 넣는 역은 비용을 지자체가 거의 전부 내야 하고, B/C를 넘어도 R/C(수입/비용) 기준에서 막히는 경우가 많다는 보도가 있습니다.</p>
+    <div class="src"><a href="https://www.seoul.go.kr/news/news_report.do?nttNo=462838">서울시 07-29</a> · <a href="https://www.mt.co.kr/estate/2026/03/11/2026031111071447317">머니투데이 03-11</a> · <a href="https://www.m-i.kr/news/articleView.html?idxno=1217094">매일일보 2025-10</a> · <a href="https://mediahub.seoul.go.kr/archives/2018558">서울시 06-24</a> · <a href="https://news.ifm.kr/news/articleView.html?idxno=483661">경인방송 11-06</a></div>
   </div>
 </section>
 
