@@ -537,6 +537,23 @@
   table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
   table.cmp thead th { font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--ink); }
   table.cmp tbody th { white-space: nowrap; font-weight: 750; }
+  .ladder { margin-top: 14px; border-top: 1px solid var(--ink); }
+  .rung { display: grid; grid-template-columns: minmax(0,1.25fr) 76px minmax(0,1.4fr); gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .rung .what b { display: block; font-size: 14.5px; } .rung .what span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .pips { display: flex; gap: 4px; } .pips i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--muted); }
+  .pips i.on { background: var(--muted); border-color: var(--muted); }
+  .rung.me .pips i.on { background: var(--stop); border-color: var(--stop); }
+  .cost { font-size: 13px; color: var(--muted); } .cost b { color: var(--ink); font-size: 14px; }
+  .cost .track { position: relative; height: 10px; margin-bottom: 5px; }
+  .cost .bar { position: absolute; left: 0; top: 0; height: 100%; width: calc(var(--v) / 3000 * 100%); background: var(--muted); opacity: .55; border-radius: 0 4px 4px 0; }
+  .rung.me .cost .bar { background: var(--stop); opacity: 1; }
+  .rung.me .cost .bar.hi { width: calc(var(--v) / 3000 * 100%); opacity: .35; }
+  .rung.me .what b { color: var(--stop); }
+  .ladder-h { display: grid; grid-template-columns: minmax(0,1.25fr) 76px minmax(0,1.4fr); gap: 14px; font-size: 12px; color: var(--muted); padding: 0 0 6px; }
+  @media (max-width: 640px) {
+    .rung { grid-template-columns: 1fr auto; gap: 6px 12px; } .rung .cost { grid-column: 1 / -1; }
+    .ladder-h { display: none; }
+  }
   table.cmp td.bad { box-shadow: inset 3px 0 0 var(--stop); padding-left: 12px; }
   @media (max-width: 640px) {
     table.cmp.stack { min-width: 0; }
@@ -858,6 +875,27 @@
     <div class="src">화살표는 "기다린다"는 뜻입니다. <a href="https://www.kyeonggi.com/article/20261118580520">경기일보 11-18</a> · <a href="https://www.kyeonggi.com/article/20261118580526">경기일보 11-18</a> · <a href="https://v.daum.net/v/20260212114732760">조사 정지 보도 02-12</a></div>
   </div>
 
+  <div class="block" id="money">
+    <h3>돈은 누가, 언제 넣나</h3>
+    <p style="margin:0">총사업비 6조 1,974억 원은 민간이 전부 조달합니다. PFV는 출자금과 PF 대출로 채우는 회사라, 첫 관문은 <b>토지대금 약 5,500억 원</b>입니다. 시는 7월 말 계약을 요청하며 계약금 10%와 60일 안에 낼 잔금의 조달계획을 요구했습니다.</p>
+    <div class="cmp-wrap"><table class="cmp stack">
+      <thead><tr><th></th><th>도개공·시</th><th>민간(메리츠증권 컨소시엄)</th></tr></thead>
+      <tbody>
+        <tr><th>토지계약 조건</th><td data-l="도개공·시">공사비 검증·시공사 선정이 끝나 충족됨</td><td data-l="민간">설계·시공 범위가 미정이라 미충족. 계약 의무 없음</td></tr>
+        <tr><th>순서</th><td data-l="도개공·시">자금부터 넣어라</td><td class="bad" data-l="민간">총사업비가 확정되면 조달계획을 내겠다. 건축설계·역 연계공사·아레나가 미정이라 공사비를 못 정함</td></tr>
+        <tr><th>지연 원인</th><td data-l="도개공·시">민간 재원조달. PFV가 용역 잔금·설계 계약금도 마련하지 못한 것으로 "전해진다"</td><td data-l="민간">공공 측이 설계 계약(760억 원 승계, 450억 원 안)을 이사회에서 부결</td></tr>
+        <tr><th>최근 조치</th><td data-l="도개공·시">09-30·10-27 촉구, 11-25 세 번째 공문. 협약 해지 사유에 "해당할 수 있어 검토"</td><td data-l="민간">"계약 거부가 아니다." 운영자금은 추가 대여로 해결</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tight" style="margin-top:12px">
+      <li>컨소시엄은 메리츠증권(대표)·삼성증권·DL이앤씨·태영건설 등입니다. 시공 지분은 DL이앤씨 60%, 태영건설 30%로 보도됐습니다. 태영건설은 2027년 5월까지 워크아웃 약정 기간이고, 지금도 참여하는지는 확인하지 못했습니다.</li>
+      <li>출자금 납입 여부, 브릿지론, 11-20 계약 기한 이후 조치는 공개되지 않았습니다. 그래서 <b>조달 "능력"은 공개 자료로 판단할 수 없습니다.</b></li>
+      <li>민간이 사업비를 못 정하는 이유로 <b>역 연계공사</b>를 직접 꼽았습니다. 위 순환에 자금이 한 고리 더 물린 셈이고, 역 공간을 설계 조건으로 정하는 일이 자금 교착을 푸는 데도 쓰입니다. <span class="tag t-an">해석</span></li>
+      <li>주민에게 가장 큰 위험은 협약 해지입니다. 해지되면 사업자를 다시 고르는 동안 역 조사도 더 멈춥니다. <span class="tag t-an">해석</span></li>
+    </ul>
+    <div class="src"><a href="https://www.kyeonggi.com/article/20261118580523">경기일보 11-18</a> · <a href="https://www.kyeonggi.com/article/20261118580526">경기일보 11-18</a> · <a href="https://www.kyeonggi.com/article/20261118580520">경기일보 11-18</a> · <a href="https://www.isdc.co.kr/board/photo/boardPhotoView.asp?HiddenState=VIEW&amp;HiddenCode=2121&amp;HiddenBbsNo=3">공사 보도자료 11-26</a> · <a href="https://www.dnews.co.kr/uhtml/view.jsp?idxno=202611260916520580698">대한경제 11-26</a> · <a href="https://www.newsis.com/view/NISX20231222_0002568215">뉴시스 2023-12-22</a> · <a href="https://m.thebell.co.kr/m/newsview.asp?newskey=202601291714280080108967">더벨 2026-01</a> · <a href="https://news.bizwatch.co.kr/article/real_estate/2026/05/28/0025">비즈워치 2026-06</a></div>
+  </div>
+
   <div class="block">
     <h3>이익 상한이 원인인가</h3>
     <ul class="tight" style="font-size:15.5px">
@@ -969,6 +1007,30 @@
       <div class="rh">분당 재건축 2차</div><div class="good">반영함 (1.0 넘긴 근거 중 하나)</div><div class="bad">조사가 2차 발표 전에 멈춰 반영 안 됨. 위치는 오히려 더 가까움</div>
       <div class="rh">수요 겹침</div><div>서판교·판교역 사이</div><div>판교·정자역 사이 3.1km. 수요 일부는 두 역에서 이동</div>
     </div>
+  </div>
+
+  <div class="block" id="infill">
+    <h3>중간에 역을 넣은 다른 곳과 비교</h3>
+    <p style="margin:0">기존 노선 중간에 역을 넣은 곳은 있습니다. 어려움은 <b>노선이 이미 다니는지</b>, <b>얼마나 깊은 땅속인지</b>에서 갈립니다. 백현은 두 조건이 모두 가장 나쁜 칸에 있습니다.</p>
+    <div class="ladder-h" style="margin-top:14px"><div>방식 · 사례</div><div>난이도 <span class="tag t-an">해석</span></div><div>역 1개 사업비 (당시 금액)</div></div>
+    <div class="ladder" style="margin-top:0">
+      <div class="rung"><div class="what"><b>건설 중인 노선에 추가</b><span>월판선 판교동역(가칭) · 계획</span></div><div class="pips" aria-label="난이도 1/5"><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="cost"><div class="track"><div class="bar" style="--v:1465"></div></div><b>1,465억 원</b> · 원인자 부담</div></div>
+      <div class="rung"><div class="what"><b>역 구조물을 미리 지어 둠</b><span>공항철도 마곡나루역 · 2018 개통</span></div><div class="pips" aria-label="난이도 2/5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><div class="cost"><div class="track"><div class="bar" style="--v:933"></div></div><b>933억 원</b> · 승강장 236억(2011) + 역사 697억(2018)</div></div>
+      <div class="rung"><div class="what"><b>운행 중인 노선에 추가, 개발사업자 부담</b><span>공항철도 청라국제도시역 · 2014 개통</span></div><div class="pips" aria-label="난이도 2/5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><div class="cost"><div class="track"><div class="bar" style="--v:668"></div></div><b>668억 원</b> · LH 전액 부담</div></div>
+      <div class="rung"><div class="what"><b>운행 중인 지하 노선, 아래를 파서</b><span>도쿄 히비야선 도라노몬힐즈역 · 2020 개통 · 국내 사례 없음</span></div><div class="pips" aria-label="난이도 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="cost"><b>약 170억 엔</b> · 도시재생기구(UR) 부담, 착공 4년 만에 개통</div></div>
+      <div class="rung me"><div class="what"><b>운행 중인 깊은 터널을 넓힘</b><span>백현마이스역 · 극경암 · 국내 선례 없음</span></div><div class="pips" aria-label="난이도 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="cost"><div class="track"><div class="bar hi" style="--v:3000"></div><div class="bar" style="--v:2000"></div></div><b>2천억~3천억 원</b> · 성남시 전액 부담 예상(2024)</div></div>
+    </div>
+    <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">사업비는 해마다 물가가 달라 그대로 비교할 수 없습니다. 크기 감만 보세요. 같은 공항철도의 영종역은 311억 원이었습니다. 이 두 역은 공사 위치(지상·지하)를 확인하지 못했습니다.</p>
+    <h4 style="margin:20px 0 4px">백현이 특히 어려운 이유</h4>
+    <ul class="tight">
+      <li><b>운행을 멈출 수 없습니다.</b> 열차가 다니지 않는 심야 몇 시간에만 작업할 수 있어 공기와 공사비가 늘어납니다.</li>
+      <li><b>극경암입니다.</b> 단단한 암반이라 작은 충격도 옆 터널에 전달될 수 있습니다.</li>
+      <li><b>민간이 운영하는 노선입니다.</b> 안전을 입증하지 못하면 운영 측이 공사를 받아들이지 않을 수 있다는 보도가 있습니다.</li>
+      <li><b>위 땅이 비어 있지 않습니다.</b> 대합실 자리에 개발사업의 지하 4층 주차장이 계획돼 있습니다. 조사가 멈춘 직접 이유입니다.</li>
+      <li><b>국가 지원이 없습니다.</b> 철도건설법 시행령 제22조는 건설 중인 노선의 역은 국가가 일부를 부담할 여지를 두지만, 이미 다니는 노선의 역은 요청한 쪽이 전액 냅니다. 대안으로 지선(우회 선로) 공법도 거론됩니다.</li>
+    </ul>
+    <p style="margin:10px 0 0">같은 신분당선의 만남의광장역(청계산입구~양재시민의숲) 요구에서는 인근 개발사업자가 원인자 부담으로 500억 원을 먼저 내기로 했다고 서울시가 밝혔습니다(2024-02). 개발사업이 역 비용 일부를 맡는 방식이 실제로 거론된 예입니다. 개통 여부는 확인하지 못했습니다.</p>
+    <div class="src"><a href="https://www.kyeonggi.com/article/20250918580215">경기일보 2025-09-20</a> · <a href="https://www.kyeongin.com/article/1692377">경인일보 2024-05-21</a> · <a href="https://www.kyeongin.com/article/1759042">경인일보 2026-02-12</a> · <a href="https://www.kyeongin.com/article/1720311">경인일보 2024-11-28</a>(판교동역 공단 답변) · <a href="https://www.hani.co.kr/arti/economy/economy_general/863392.html">한겨레 2018-09-26</a> · <a href="https://www.incheontoday.com/news/articleView.html?idxno=304200">인천투데이</a> · <a href="https://www.khan.co.kr/article/201310241101521">경향 2013-10-24</a> · <a href="https://www.tokyometro.jp/news/images_h/metroNews20160208_g06.pdf">도쿄메트로 2016-02-08</a> · <a href="https://realty.chosun.com/site/data/html_dir/2024/02/29/2024022900864.html">조선일보 2024-02-29</a> · <a href="https://www.law.go.kr/법령/철도건설법시행령">철도건설법 시행령 제22조</a></div>
   </div>
 
   <div class="block">
