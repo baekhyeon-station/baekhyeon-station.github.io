@@ -563,6 +563,21 @@
     table.cmp.stack td::before { content: attr(data-l); display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
     table.cmp.stack td.bad { padding-left: 10px; }
   }
+  /* Mobile: the diagram is ~600px tall, so the info panel below it is off screen.
+     Show the tapped box's text in a bottom sheet instead, keeping the diagram in view. */
+  .node-sheet { display: none; }
+  @media (max-width: 640px) {
+    .node-sheet { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-height: 45vh; overflow-y: auto;
+      background: var(--bg); border-top: 1px solid var(--ink); padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+      transform: translateY(105%); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s; }
+    .node-sheet.open { transform: none; visibility: visible; transition: transform .2s ease; }
+    .node-sheet h3 { font-size: 16px; margin: 0 40px 0 0; }
+    .node-sheet p { margin: 6px 0 0; font-size: 14.5px; }
+    .node-sheet .x { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+    .node-sheet .x:hover { color: var(--ink); }
+    #structure .node-info { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .node-sheet, .node-sheet.open { transition: none; } }
 </style>
 </head>
 <body>
@@ -840,6 +855,7 @@
     </div>
     <div class="card node-info" id="node-info" aria-live="polite"><p class="hint"><svg class="ic" aria-hidden="true"><use href="#i-tap"/></svg>상자를 누르면 설명이 나옵니다</p></div>
   </div>
+  <div class="node-sheet" id="node-sheet" role="region" aria-label="상자 설명" aria-live="polite"><button class="x" type="button" aria-label="설명 닫기">×</button><div class="body"></div></div>
 
   <div class="block">
     <h3>"왜 늦어지나" — 같은 질문, 다른 답</h3>
@@ -1389,9 +1405,22 @@
   $$('svg .hit').forEach(h => h.addEventListener('click', () => {
     $$('svg [data-box]').forEach(x => x.classList.toggle('on', x.dataset.box === h.dataset.k));
     const [t, b, s] = NODES[h.dataset.k];
-    info.innerHTML = `<h3>${esc(t)}</h3><p>${esc(b)}</p><div class="src">${links(s)}</div>`;
-    if (matchMedia('(max-width: 640px)').matches) info.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const html = `<h3>${esc(t)}</h3><p>${esc(b)}</p><div class="src">${links(s)}</div>`;
+    info.innerHTML = html;
+    if (matchMedia('(max-width: 640px)').matches) {
+      sheet.querySelector('.body').innerHTML = html;
+      sheet.scrollTop = 0;
+      sheet.classList.add('open');
+      // If the tapped box ends up under the sheet, scroll it into the visible part above.
+      const r = h.getBoundingClientRect(), top = innerHeight - sheet.offsetHeight;
+      if (r.bottom > top - 8) scrollBy({ top: r.bottom - top + 16, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
   }));
+  const sheet = $('#node-sheet');
+  const closeSheet = () => { sheet.classList.remove('open'); $$('svg [data-box]').forEach(x => x.classList.remove('on')); };
+  sheet.querySelector('.x').addEventListener('click', closeSheet);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet(); });
+  addEventListener('hashchange', () => sheet.classList.remove('open'));
 
   /* ── 엇갈리는 주장 ── */
   const CLAIMS = [
