@@ -578,13 +578,68 @@
     #structure .node-info { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .node-sheet, .node-sheet.open { transition: none; } }
+
+  /* ---- 2026-11-29 infographics ---- */
+  .why-strip { display: grid; grid-template-columns: 1fr auto 1fr auto 1.15fr; gap: 10px; align-items: center; margin-top: 10px; }
+  .why-strip .n { border-left: 3px solid var(--line); padding: 4px 0 4px 12px; }
+  .why-strip .n b { display: block; font-size: 15px; }
+  .why-strip .n span { display: block; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .why-strip .n.root { border-left-color: var(--pri); } .why-strip .n.mid { border-left-color: var(--wait); }
+  .why-strip .n.stop { border-left-color: var(--stop); } .why-strip .n.stop b { color: var(--stop); }
+  .why-strip .ar { color: var(--muted); font-size: 18px; }
+  .why-strip .pair { display: grid; gap: 12px; }
+  .why-key { margin-top: 14px; font-size: 15px; font-weight: 600; border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; }
+  .gates { margin-top: 8px; border-top: 1px solid var(--line); }
+  .gates a { display: grid; grid-template-columns: 28px 1fr auto; gap: 4px 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .gates a:hover b { color: var(--accent); }
+  .gates .no { font-size: 13px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .gates b { font-size: 15.5px; } .gates small { grid-column: 2; display: block; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .st { display: inline-block; font-size: 12px; font-weight: 800; border: 1px solid currentColor; border-radius: 3px; padding: 0 6px; white-space: nowrap; }
+  .st.wait { color: var(--wait); } .st.stop { color: var(--stop); } .st.ok { color: var(--ok); } .st.na { color: var(--muted); }
+  .lanes { margin: 14px 0 6px; display: grid; gap: 14px; }
+  .lane { display: grid; grid-template-columns: 112px 1fr; gap: 10px; align-items: center; }
+  .lane > b { font-size: 13.5px; }
+  .lane > b small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .lane ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; counter-reset: ln; }
+  .lane li { font-size: 13.5px; border: 1.5px solid var(--line); border-radius: 6px; padding: 4px 9px; background: var(--card); }
+  .lane li + li::before { content: "→"; color: var(--muted); margin: 0 8px 0 -2px; position: relative; left: -10px; }
+  .lane li + li { margin-left: 8px; }
+  .lane li.land { border-color: var(--stop); color: var(--stop); font-weight: 700; }
+  .lane li.dsg { border-color: var(--wait); color: var(--wait); font-weight: 700; }
+  .lane-note { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; }
+  .fees { margin: 12px 0 4px; }
+  .fee { display: grid; grid-template-columns: 150px 1fr 92px; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .fee:first-child { border-top: 1px solid var(--line); }
+  .fee .l { font-size: 13px; line-height: 1.35; } .fee .l small { display: block; color: var(--muted); font-size: 11.5px; }
+  .fee .t { position: relative; height: 20px; }
+  .fee .b { position: absolute; left: 0; top: 3px; height: 14px; width: calc(var(--v) / 800 * 82%); background: var(--pri); border-radius: 0 4px 4px 0; opacity: .85; }
+  .fee .b.ref { background: repeating-linear-gradient(135deg, var(--muted) 0 3px, transparent 3px 7px); box-shadow: inset 0 0 0 1.5px var(--muted); opacity: 1; }
+  .fee .v { position: absolute; top: 0; left: calc(var(--v) / 800 * 82% + 6px); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fee .o { text-align: right; }
+  .toc { list-style: none; margin: 14px 0 0; padding: 0; counter-reset: tc; border-top: 1px solid var(--line); }
+  .toc li { counter-increment: tc; display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .toc li::before { content: counter(tc); font-weight: 800; color: var(--muted); font-size: 13px; padding-top: 2px; }
+  .toc a { color: var(--ink); text-decoration: none; } .toc a:hover { color: var(--accent); }
+  .toc + .chain { margin-top: 26px; }
+  .toc a span { color: var(--accent); font-size: 13px; margin-left: 6px; white-space: nowrap; }
+  .qa { border-top: 1px solid var(--line); padding: 14px 0; } .qa:last-of-type { border-bottom: 1px solid var(--line); }
+  .qa-q { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .qa-a { font-size: 16px; font-weight: 700; margin-top: 4px; line-height: 1.5; border-left: 3px solid var(--accent); padding-left: 12px; }
+  .qa-a.bad { border-left-color: var(--stop); }
+  .qa details { margin-top: 8px; } .qa summary { cursor: pointer; font-size: 13.5px; color: var(--accent); }
+  .qa details p { font-size: 14px; margin: 8px 0 0; line-height: 1.65; }
+  @media (max-width: 640px) {
+    .why-strip { grid-template-columns: 1fr; gap: 6px; } .why-strip .ar { transform: rotate(90deg); justify-self: start; margin-left: 4px; }
+    .lane { grid-template-columns: 1fr; gap: 6px; }
+    .fee { grid-template-columns: 1fr 76px; } .fee .l { grid-column: 1 / -1; } .fee .t { grid-column: 1; }
+  }
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 16h3"/></symbol><symbol id="i-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M12 7v6M9 10h6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol><symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10l10-6 10 6z"/></symbol><symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol><symbol id="i-train" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l-2-4M15 21l2-4M9 14h.01M15 14h.01"/></symbol><symbol id="i-build" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l6-4v17M10 21h10V11l-10-3"/><path d="M14 15h2M14 18h2"/></symbol><symbol id="i-vote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16v8H4z"/><path d="M8 13V4h8v9"/><path d="M10 8h4"/></symbol><symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-tap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-2.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.3 15a1.5 1.5 0 0 1 2.4-1.8L9 16"/></symbol></svg>
 <header class="top"><div class="wrap">
-  <div class="title-row"><h1>백현마이스역 현황판</h1><span class="updated"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>2026-11-28<span class="theme" role="group" aria-label="화면 테마"><button type="button" data-theme-set="system" aria-label="기기 설정 따르기" title="기기 설정 따르기"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><button type="button" data-theme-set="light" aria-label="밝은 화면" title="밝은 화면"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button><button type="button" data-theme-set="dark" aria-label="어두운 화면" title="어두운 화면"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></span></span></div>
+  <div class="title-row"><h1>백현마이스역 현황판</h1><span class="updated"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>2026-11-29<span class="theme" role="group" aria-label="화면 테마"><button type="button" data-theme-set="system" aria-label="기기 설정 따르기" title="기기 설정 따르기"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><button type="button" data-theme-set="light" aria-label="밝은 화면" title="밝은 화면"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button><button type="button" data-theme-set="dark" aria-label="어두운 화면" title="어두운 화면"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></span></span></div>
   <div class="rules-line"><span><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg>공식 자료만</span><span><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg>발언자 표시</span><span><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>모든 항목 출처</span></div>
 </div></header>
 
@@ -611,8 +666,32 @@
     <a class="kpi red" href="#timeline"><div class="lab">역 조사가 멈춘 지</div><div class="big"><span id="days">289</span><small>일</small></div><div class="sub">2026-02-11 일시정지 · 재개 날짜 미정</div></a>
     <a class="kpi amber" href="#bc"><div class="lab">경제성 B/C (기본 분석)</div><div class="big">0.68<small>/ 1.0</small></div>
       <div class="meter" aria-hidden="true"><div class="fill" style="width:calc(.68/1.3*100%)"></div><div class="goal" style="left:calc(1/1.3*100%)"></div><div class="ghost" style="left:calc(1.02/1.3*100%)" title="시나리오 1.02"></div></div>
-      <div class="sub">시나리오(아레나 안)에서는 1.02</div></a>
+      <div class="sub">시나리오(사업자 안 + 경사갱 제외)는 1.02</div></a>
     <a class="kpi red" href="#structure"><div class="lab">건축설계 안건 부결</div><div class="big">3<small>회</small></div><div class="sub">PFV·AMC 이사회 (공공 2 : 민간 2)</div></a>
+  </div>
+
+  <div class="block" id="why-now">
+    <h3>왜 멈췄나, 한 줄로</h3>
+    <div class="why-strip" aria-label="멈춘 이유의 연결">
+      <div class="n root"><b>설계 계약 방식 다툼</b><span>공모 설계사와 이어서 계약(수의) vs 경쟁입찰. PFV 이사회 공공 2 : 민간 2</span></div>
+      <div class="ar" aria-hidden="true">→</div>
+      <div class="n mid"><b>건축설계 없음</b><span>설계 안건 세 번 부결(2025-10 ~ 2026-08)</span></div>
+      <div class="ar" aria-hidden="true">→</div>
+      <div class="pair">
+        <div class="n stop"><b>민간: 공사비·자금을 못 정함</b><span>토지대금 5,500억 원 조달도 미뤄짐</span></div>
+        <div class="n stop"><b>시: 대합실 자리를 몰라 역 조사 정지</b><span>지하주차장과 겹침. 2026-02-11부터</span></div>
+      </div>
+    </div>
+    <p class="why-key">풀리는 곳은 하나입니다. 다시 발주할 <b>560억 원 설계 입찰의 과업 조건</b>에 역 공간을 넣으면 두 갈래가 함께 움직입니다. <span class="tag t-an">해석</span></p>
+  </div>
+
+  <div class="block" id="gates">
+    <h3>지금 지켜볼 결정 세 가지</h3>
+    <div class="gates">
+      <a href="#design"><span class="no">1</span><b>560억 원 설계 입찰 공고</b><span class="st wait">공고 전</span><small>민간과 도개공이 경쟁입찰로 가자는 데 의견을 모았다는 보도(11-18). 11-27 기준 공고 없음. 기존 설계사는 가처분을 예고</small></a>
+      <a href="#levers"><span class="no">2</span><b>과업 조건에 역 대합실 공간·연결 통로가 들어가나</b><span class="st stop">미공개</span><small>설계가 끝난 뒤에는 지하에 역 공간을 만들기 훨씬 어렵습니다. 공공 측 입장은 시가 정할 수 있음</small></a>
+      <a href="#push"><span class="no">3</span><b>멈춘 역 조사 재개와 B/C 시나리오 결과</b><span class="st wait">시점 미정</span><small>시장 "조속한 시일 내 재개 예정"(10-30). 분당 재건축 등을 넣은 시나리오 분석 중</small></a>
+    </div>
   </div>
 
   <div class="block">
@@ -939,6 +1018,15 @@
   <div class="block" id="design">
     <h3>설계는 왜 안 나오나, 민간은 무엇이 필요하다고 하나</h3>
     <p style="margin:0">설계가 막힌 직접 이유는 <b>공모 때 설계를 맡았던 곳과 그대로 계약하느냐(수의계약), 다시 경쟁입찰을 하느냐</b>를 두고 PFV 이사회가 공공 2 : 민간 2로 맞서 있다는 점입니다. 민간은 무엇을 지을지가 정해져야 공사비를 내고, 공사비가 정해져야 돈을 넣겠다는 입장입니다.</p>
+    <h4 style="margin:18px 0 0">설계비 숫자로 본 경위</h4>
+    <div class="fees" aria-label="설계비 안건별 금액과 결과">
+      <div class="fee"><div class="l">2023-08 민간이 맺은 계약<small>PFV 설립 전, 3개사</small></div><div class="t"><div class="b" style="--v:760"></div><span class="v" style="--v:760">760억</span></div><div class="o"><span class="st stop">승계 부결</span></div></div>
+      <div class="fee"><div class="l">2025-06 공사 요구 검증<small>적정 설계비</small></div><div class="t"><div class="b ref" style="--v:560"></div><span class="v" style="--v:560">560억</span></div><div class="o"><span class="st na">기준</span></div></div>
+      <div class="fee"><div class="l">2025-07 사장이 1곳과 추진<small>561억의 40%</small></div><div class="t"><div class="b" style="--v:224"></div><span class="v" style="--v:224">224억</span></div><div class="o"><span class="st stop">시가 중단</span></div></div>
+      <div class="fee"><div class="l">2026-04 낮춘 계약안<small>560억의 80%</small></div><div class="t"><div class="b" style="--v:450"></div><span class="v" style="--v:450">450억</span></div><div class="o"><span class="st stop">부결</span></div></div>
+      <div class="fee"><div class="l">2026-11 경쟁입찰 방향<small>보도</small></div><div class="t"><div class="b ref" style="--v:560"></div><span class="v" style="--v:560">560억</span></div><div class="o"><span class="st wait">공고 전</span></div></div>
+    </div>
+    <p class="lane-note">금액보다 방식이 쟁점입니다. 공공은 금액이 낮아도 경쟁 없이 특정 업체와 계약하는 안은 모두 반대했습니다.</p>
     <h4 style="margin:18px 0 4px">어떻게 막혔나</h4>
     <ol class="hist" style="margin-top:6px">
       <li><span class="dt">2023-04</span>메리츠증권 컨소시엄은 공모 제안 설계를 희림·행림건축·AA아키그룹에 맡김. 6월 우선협상대상자 선정 뒤 행림이 설계 주관, 희림이 공동 수행으로 발표 <a href="https://www.dnews.co.kr/uhtml/view.jsp?idxno=202304051344083400064">대한경제 04-05</a> · <a href="https://www.dnews.co.kr/uhtml/view.jsp?idxno=202306011647009370393">06-01</a></li>
@@ -987,6 +1075,12 @@
   <div class="block" id="money">
     <h3>돈은 누가, 언제 넣나</h3>
     <p style="margin:0">총사업비 6조 1,974억 원은 민간이 전부 조달합니다. PFV는 출자금과 PF 대출로 채우는 회사라, 첫 관문은 <b>토지대금 약 5,500억 원</b>입니다. 시는 7월 말 계약을 요청하며 계약금 10%와 60일 안에 낼 잔금의 조달계획을 요구했습니다.</p>
+    <h4 style="margin:18px 0 0">누가 먼저냐: 같은 단계를 서로 반대 끝에 둡니다</h4>
+    <div class="lanes" aria-label="공공과 민간이 생각하는 순서">
+      <div class="lane"><b>도개공·시<small>"자금부터"</small></b><ol><li class="land">토지계약·계약금 10%</li><li class="land">잔금 조달계획(60일)</li><li class="dsg">설계 경쟁입찰·PF</li></ol></div>
+      <div class="lane"><b>민간<small>"무엇을 지을지부터"</small></b><ol><li class="dsg">건축설계·역 연결·아레나 확정</li><li>공사비</li><li>총사업비</li><li class="land">토지대금 조달계획</li></ol></div>
+    </div>
+    <p class="lane-note">빨간 칸(토지대금)이 한쪽에서는 처음, 다른 쪽에서는 마지막입니다. 그 사이의 주황 칸(설계)이 1년 넘게 막혀 있어 어느 순서로도 출발하지 못합니다. <span class="tag t-an">해석</span></p>
     <div class="cmp-wrap"><table class="cmp stack">
       <thead><tr><th></th><th>도개공·시</th><th>민간(메리츠증권 컨소시엄)</th></tr></thead>
       <tbody>
@@ -1084,7 +1178,7 @@
       <li><span class="dt">2026-09-04</span>오종길 의원: "선거용 구호에 그쳐선 안 된다". 1.0 이상이 정식 용역 결과인지 시나리오인지 설명 요구 <a href="https://www.vision21.kr/news/article.html?no=615085">비전21</a></li>
       <li><span class="dt">2026-10-30</span>서은경 의원: 누구에게 들었는지 밝히라고 요구하며 공직선거법(제85조·제250조) 문제를 제기. 시장: 누구에게 들었는지 "기억을 잘 못 하겠다", "1.0이다 단정한 게 전혀 아니다". 1.02 메일은 6월 복귀 후 부서 보고로 확인했다고 답변. 국장: 기본 분석 0.68. 1.02는 사업시행자 참여사가 원단위를 바꿔 낸 활동인구에, 경사갱을 빼고 건물 지하를 역과 함께 쓰는 공사비 절감까지 더한 시나리오 <a href="https://www.m-i.kr/news/articleView.html?idxno=2012732">매일일보</a> · <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">회의록</a></li>
     </ol>
-    <p style="margin:6px 0 0">1.02라는 숫자는 용역사 메일에 실제로 있습니다. 다만 사업협약에 없는 아레나 변경안을 넣은 <b>중간 시나리오</b>이고, 공식 기본 분석은 0.68입니다.</p>
+    <p style="margin:6px 0 0">1.02라는 숫자는 용역사 메일에 실제로 있습니다. 다만 아레나 공용, 높게 바꾼 원단위, 경사갱 제외를 모두 더한 <b>중간 시나리오</b>이고, 아레나 하나의 효과가 아닙니다. 공식 기본 분석은 0.68입니다.</p>
   </div>
 
   <div class="block">
@@ -1148,7 +1242,7 @@
     <h3>왜 다르게 보이나 <span class="tag t-an">분석</span></h3>
     <p class="lede" style="margin-bottom:10px">공개 자료를 바탕으로 한 해석입니다. 시나 용역사가 이렇게 설명한 것은 아닙니다.</p>
     <details class="acc"><summary><span class="num">1</span>규칙은 같고, 시나리오를 "확실한 근거"로 받쳐 주느냐가 다릅니다</summary>
-      <div class="body"><p>국토부 지침은 기본 분석에 실시계획 승인 이후처럼 추진이 확실한 계획만 넣게 합니다. 확정 전이라도 근거를 대면 시나리오로 반영할 수 있고, 영향이 크면 시나리오 결과를 함께 제시해야 합니다. 판교동역은 이 방식으로 1.0을 넘겼습니다. 백현의 1.02는 아레나 안 기준인데, 아레나는 사업협약서에 없고 도개공은 2월에 "고려하지 않는다"고 회신했습니다.</p>
+      <div class="body"><p>국토부 지침은 기본 분석에 실시계획 승인 이후처럼 추진이 확실한 계획만 넣게 합니다. 확정 전이라도 근거를 대면 시나리오로 반영할 수 있고, 영향이 크면 시나리오 결과를 함께 제시해야 합니다. 판교동역은 이 방식으로 1.0을 넘겼습니다. 백현의 1.02는 아레나 공용과 바꾼 원단위에 경사갱 제외까지 더한 사업자 안 기준인데, 아레나는 사업협약서에 없고 도개공은 2월에 "고려하지 않는다"고 회신했습니다.</p>
       <div class="src"><a href="https://www.codil.or.kr/filebank/files/202209/helpdesk/BBS_202209061151471492.pdf?atchFileId=FILE_000000000009664&fileSn=1">교통시설 투자평가지침 2.3.5절</a> · <a href="https://www.m-i.kr/news/articleView.html?idxno=2012732">매일일보 2026-10-31</a></div></div></details>
     <details class="acc"><summary><span class="num">2</span>백현마이스 수요는 "인정"됐지만 역 수요로 "귀속"되지 않았습니다</summary>
       <div class="body"><p>8호선 판교 연장 재분석은 이미 백현마이스 수요를 넣어 0.76을 1.03으로 올렸습니다. 그런데 백현역 분석의 바탕인 기존 교통영향평가는 컨벤션 구역을 역 없이 계산했습니다(활동인구 약 7만 7천 명). 국장은 "활동 인구가 한 3만 정도가 추가되면 B/C가 1이 넘을 것"이라고 했습니다.</p>
@@ -1277,7 +1371,7 @@
   <div class="block">
     <h3>자주 묻는 질문</h3>
     <details class="acc"><summary>역을 만드는 돈은 누가 내나요?</summary><div class="body" style="padding-left:16px"><p>운영 중인 노선에 역을 더하면 요청한 쪽이 건설비 전액을 냅니다(원인자부담). 추진이 확정되면 성남시가 부담하며 2천억~3천억 원으로 예상됐습니다. <a href="https://www.kyeongin.com/article/1692322">경인일보 2024-05-21</a></p></div></details>
-    <details class="acc"><summary>아레나(공연장)는 무슨 이야기인가요?</summary><div class="body" style="padding-left:16px"><p>컨벤션센터에 공연장을 넣어 방문객을 늘리면 B/C가 오를 수 있다는 안입니다. 시가 2026-02 공사에 긍정 검토를 요청했고 중간 검토에서 1.02가 나왔습니다. 사업협약서에는 없고 규모도 정해지지 않았습니다. <a href="https://www.kyeonggi.com/article/20260223580430">경기일보 2026-02-23</a></p></div></details>
+    <details class="acc"><summary>아레나(공연장)는 무슨 이야기인가요?</summary><div class="body" style="padding-left:16px"><p>컨벤션센터에 공연장을 넣어 방문객을 늘리면 B/C가 오를 수 있다는 안입니다. 시가 2026-02 공사에 긍정 검토를 요청했습니다. 중간 검토의 1.02는 아레나 공용에 원단위 변경과 경사갱 제외를 더한 값이라 아레나 하나의 효과는 아닙니다(<a href="#push">의견 탭</a>). 사업협약서에는 없고 규모도 정해지지 않았습니다. <a href="https://www.kyeonggi.com/article/20260223580430">경기일보 2026-02-23</a></p></div></details>
     <details class="acc"><summary>정치 싸움으로 번지면 어떡하나요?</summary><div class="body" style="padding-left:16px"><p>집행은 시장, 예산과 감사는 시의회 다수에 있어 양쪽이 다 필요합니다. 누구 탓인지보다 누구에게 무엇을 요청할지가 중요합니다.</p></div></details>
     <details class="acc"><summary>제가 할 수 있는 일은?</summary><div class="body" style="padding-left:16px"><p>기록이 남는 창구로 공식 답변을 받고, 지역구 의원에게 같은 근거로 질의를 요청해 주세요. 받은 답변을 출처와 함께 공유하면 다른 사람도 같은 근거로 움직일 수 있습니다.</p></div></details>
   </div>
@@ -1290,6 +1384,15 @@
       <div class="op-flag">정리자 의견 · 사실이 아니라 해석입니다</div>
       <h2>결국 무엇이 문제인가</h2>
       <p class="op-lead">역 자체보다, 역이 들어갈 자리를 가진 개발사업(PFV)이 멈춰 있는 것이 문제로 보입니다. 그리고 그 사업의 협약에는 역이 없습니다.</p>
+
+      <ol class="toc" aria-label="이 탭의 결론">
+        <li><a href="#opinion">역은 개발사업(PFV)의 설계 교착에 묶여 있습니다. 협약에도 역이 없습니다<span>아래 그림</span></a></li>
+        <li><a href="#levers">공공 쪽 결정권은 시에 모입니다. 남은 결정은 입찰 공고 시점과 과업 조건입니다<span>시가 정할 수 있는 것</span></a></li>
+        <li><a href="#scenario">현실적으로 가장 나은 길은 역 공간을 먼저 넣은 설계입니다<span>앞으로 갈 길</span></a></li>
+        <li><a href="#push">아레나는 B/C의 유일한 답이 아니고, 위에서 밀어도 바로 풀리지 않습니다<span>아레나 밀어붙이기</span></a></li>
+        <li><a href="#arena-plan">아레나를 넣어도 개발계획 변경이 걸림돌일 가능성은 낮습니다<span>개발계획 변경</span></a></li>
+        <li><a href="#alt">공연 대신 매일 오는 시설을 조합하는 길도 있습니다<span>아레나 말고</span></a></li>
+      </ol>
 
       <div class="chain" aria-label="문제의 연결 고리">
         <div class="ch root"><b>사업협약에 역이 없음</b><span>2023년부터 지적됨</span></div>
@@ -1383,45 +1486,6 @@
         <div class="src">근거: <a href="https://v.daum.net/v/x13Llt6FTx">경인일보 2025-07-17</a> · <a href="https://www.kyeonggi.com/article/20261118580520">경기일보 2026-11-18</a> · <a href="https://www.kyeonggi.com/article/20260223580430">경기일보 2026-02-23</a> · <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 2026-10-30</a> · <a href="https://www.kyeongin.com/article/1692322">경인일보 2024-05-21</a> · <a href="https://www.law.go.kr/법령/지방공기업법">지방공기업법 제58조(사장 임명)</a></div>
       </div>
 
-      <div class="block" id="push">
-        <h3>아레나를 위에서 밀어붙이면 풀리나</h3>
-        <p class="op-lead">"아레나를 넣으면 B/C가 넘는데, 위에서 밀어붙이지 않아 멈춰 있다"는 설명을 자주 듣습니다. 시의회 회의록(2026-10-30)과 보도로 세 부분을 나눠 보면 셋 다 그대로 받아들이기 어렵습니다. <span class="tag t-an">해석</span></p>
-        <div class="cmp-wrap"><table class="cmp stack">
-          <thead><tr><th>질문</th><th>공개 자료로 보면</th><th>판단</th></tr></thead>
-          <tbody>
-            <tr><th>아레나가 B/C 1을 넘기는 답인가</th><td data-l="공개 자료로 보면">시는 1을 넘으려면 활동인구가 약 3만 명 늘어야 한다고 역산해 사업시행자에게 방법을 물었습니다. 참여사 한 곳이 개발계획은 그대로 두고 교통영향평가의 원단위(시설 규모당 이용자 수)를 높은 유사 사례로 바꾸고 아레나 공용을 더해 활동인구를 늘려 냈습니다. 여기에 경사갱을 빼는 공사비 절감까지 더한 시나리오가 1.02입니다. 국장은 이 활동인구를 확정하려면 교통영향평가 등 재검토가 필요하다고 했습니다. 투자평가지침도 확실한 사업만 기본 수요로 넣습니다. 공연장은 공연 날에만 사람이 몰려 연평균 활동인구가 약합니다(<a href="#alt">아래</a>)</td><td class="bad" data-l="판단">1.02는 아레나 하나의 효과가 아님. 시설을 넣는 결정과 교통영향평가 반영 전에는 기본 분석 0.68을 바꾸기 어려움</td></tr>
-            <tr><th>아레나 없이 1을 넘길 길은 없나</th><td data-l="공개 자료로 보면">시가 직접 이 길을 찾고 있다고 했습니다. 국장은 "B/C를 올리는 방법을 여러 시나리오로 분석하기 위해 우선 용역을 중지"했고, 분당 신도시와 예정된 개발계획을 반영한 경제성도 분석 중이며, 1이 넘을 "희망이 보이면" 후속 절차를 밟겠다고 했습니다. 안 되면 기존 철도 노선 연장 타당성조사에 넣거나 주변 민자사업과 묶는 방법도 검토한다고 했습니다. AMC 측은 2026-06 역을 넣어 계산하면 활동인구가 10만 명 이상이 돼 경제성을 확보할 수 있다는 결과를 냈고, 시는 이를 공식으로 입증하려면 교통영향평가를 바꿔야 한다고 했습니다(<a href="https://www.kyeongin.com/article/1766351">경인일보 06-29</a>). 비슷한 예로 판교동역은 중간 0.84에서 장래 개발계획(분당 재건축 등)을 시나리오로 넣어 1.0 이상이 됐고, 8호선 판교 연장은 백현마이스 개발수요를 넣어 0.76에서 1.03이 됐습니다</td><td data-l="판단">아레나와 별개로 교통영향평가를 다시 하는 길과 재건축 시나리오가 거론됨. 교통영향평가 변경 착수 여부와 시나리오 결과 시점을 물어야 함</td></tr>
-            <tr><th>위에서 밀어붙이지 않아 멈췄나</th><td data-l="공개 자료로 보면">시는 2026-02 컨벤션센터 아레나 검토를 도시개발공사에 요청했고, 공사는 2월 "고려하지 않는다", 4월 "협약서에 없다"고 답했습니다. 국장이 밝힌 역 조사 정지(2026-02-11) 이유는 셋입니다. 국가교통DB 수정본 반영, 건물 설계와 역사가 겹쳐 건물 지하 공용을 검토하려면 건축 계획이 필요한 점, B/C를 올릴 시나리오 분석입니다. 건축설계 발주는 PFV 이사회에서 세 번 막혔습니다</td><td data-l="판단">요청은 이미 있었고, 정지는 시의 선택. 실제로는 건물 설계를 기다리는 구조라 지시 하나로 풀리지 않음. 부서끼리 미루는 모습은 원인보다 증상에 가까움</td></tr>
-          </tbody>
-        </table></div>
-        <p style="margin:14px 0 0"><b>그래서 "아레나를 하라"보다 이 셋을 묻는 편이 낫다고 봅니다.</b></p>
-        <ul class="tight">
-          <li>멈춘 역 조사를 언제, 어떤 조건으로 다시 시작하나 (<a href="#foi">청구 항목 5</a>)</li>
-          <li>분당 재건축 등을 넣은 시나리오 분석 결과를 언제 내나 (<a href="#foi">청구 항목 6</a>)</li>
-          <li>사업자가 바꿔 낸 원단위와 활동인구는 무엇을 근거로 했나 (<a href="#foi">청구 항목 4</a>)</li>
-        </ul>
-        <div class="src">근거: <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 2026-10-30</a> · <a href="https://www.m-i.kr/news/articleView.html?idxno=2012732">매일일보</a> · <a href="https://www.kyeonggi.com/article/20260223580430">경기일보 2026-02-23</a> · <a href="https://www.kyeongin.com/article/1773717">경인일보 2026-10-29</a> · <a href="https://kyeonggi.com/article/20251230580293">경기일보 2025-12-30</a> · <a href="https://www.kyeonggi.com/article/20261118580520">경기일보 2026-11-18</a> · <a href="https://v.daum.net/v/20260212114732760">조사 정지 보도 02-12</a></div>
-      </div>
-
-      <div class="block" id="arena-plan">
-        <h3>아레나를 넣으면 개발계획을 바꿔야 하나</h3>
-        <p class="op-lead">"컨벤션을 공연도 하는 하이브리드형으로 지으면 개발계획 변경이 아니다"라는 주장이 있습니다. 법령 원문과 맞춰 보면 <b>개발계획 변경이 걸림돌이라는 말은 근거가 약합니다.</b> 실제 관문은 다른 곳에 있습니다. <span class="tag t-an">해석</span></p>
-        <div class="cmp-wrap"><table class="cmp stack">
-          <thead><tr><th>주장</th><th>법령 원문</th><th>판단</th></tr></thead>
-          <tbody>
-            <tr><th>면적·용적률이 그대로면 변경 대상이 아니다</th><td data-l="법령 원문">도시개발법 시행령 제7조는 개발계획을 바꿀 때 "경미한 변경이 아닌 경우"만 열거합니다. 구역 면적 변경, 12m 이상 도로 신설·폐지, 기반시설 면적 10%(공원·녹지 5%) 이상 증감, 수용예정인구 10% 이상 증감, 용적률 5% 이상 증가, 토지이용계획 용도별 면적 10% 이상 증감(1천㎡ 이상) 등입니다. 개발계획에는 "전시장·공연장 등의 문화시설계획"도 들어갑니다(제8조)</td><td data-l="판단">전시컨벤션 블록의 용도·면적·용적률을 그대로 두고 공연 기능을 넣으면 위 항목에 걸리지 않음. 문화시설계획을 고치더라도 경미한 변경으로 볼 여지가 큼</td></tr>
-            <tr><th>공연장은 MICE 시설 체계 안에 있다</th><td data-l="법령 원문">국제회의산업법 시행령 제3조 제3항은 호텔연회장·공연장·체육관 등이 200명 이상 대회의실과 30명 이상 중·소회의실 3실 이상을 갖추면 "준회의시설"로 봅니다. 제4조는 500석 이상 공연장을 국제회의집적시설에 넣습니다</td><td data-l="판단">공연과 회의를 한 시설에서 할 수 있다는 근거는 됨. 다만 이 법은 국제회의시설을 분류하는 법이고, 개발계획 변경 여부는 도시개발법이 정하므로 직접 근거는 아님</td></tr>
-            <tr><th>그러니 협의만 하면 된다</th><td data-l="법령 원문">남는 절차가 있습니다. 지구단위계획의 허용 용도(공개 자료로 확인 못 함), 실시계획 변경(도시개발법 제17조, 경미한지는 시행규칙 기준), 교통영향평가 변경 여부. 시는 아레나 활동인구가 B/C 기본 수요로 들어가려면 교통영향평가 등으로 다시 검토해야 한다고 했습니다</td><td class="bad" data-l="판단">법 절차보다 결정이 관문. 도개공은 "협약서에 없다"고 했고, 결정하는 PFV 이사회는 2 : 2로 설계 계약도 1년 넘게 못 정함</td></tr>
-          </tbody>
-        </table></div>
-        <ul class="tight" style="margin-top:12px">
-          <li><b>그래서 이 주장의 쓸모는</b> "개발계획을 바꿔야 해서 안 된다"는 반론을 막는 데 있습니다. 하이브리드형이면 법 절차가 크게 늘지 않으니, 남은 것은 공공과 민간이 하기로 정하는 일입니다.</li>
-          <li><b>정할 시점은 560억 원 설계 입찰 공고 전</b>입니다. 과업 조건에 공연을 받는 가변형 홀과 역 공간을 함께 넣어 달라는 요구가 같은 문서 한 장으로 갑니다(<a href="#design">구조 탭</a>).</li>
-          <li>최종 판단은 실시계획인가 도서, 지구단위계획, 인가권자(성남시)의 해석에 달려 있습니다. 시나 도개공이 "개발계획 변경이 필요하다"고 공식적으로 말한 기록은 찾지 못했습니다.</li>
-        </ul>
-        <div class="src">근거: <a href="https://www.law.go.kr/법령/도시개발법시행령">도시개발법 시행령 제7조·제8조</a> · <a href="https://www.law.go.kr/법령/도시개발법">도시개발법 제17조</a> · <a href="https://www.law.go.kr/법령/국제회의산업육성에관한법률시행령">국제회의산업법 시행령 제3조·제4조</a> · <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 10-30</a> · <a href="https://www.m-i.kr/news/articleView.html?idxno=2012732">매일일보</a></div>
-      </div>
-
       <div class="block" id="scenario">
         <h3>앞으로 갈 수 있는 길, 주민 입장에서 줄 세우면</h3>
         <p class="op-lead">기준은 하나입니다. 나중에 역을 넣을 수 있는 길이 남아 있는가. <span class="tag t-an">해석</span></p>
@@ -1451,6 +1515,39 @@
           <li><b>시의회(예산·감사)</b>에게: 행정사무감사와 예산 심의에서 반영 여부 확인</li>
           <li>같은 요구를 양쪽에 같은 근거로. B/C 공개 요구는 그다음 순서입니다. 공간이 없으면 B/C가 좋아도 지을 수 없습니다.</li>
         </ul>
+      </div>
+
+      <div class="block" id="push">
+        <h3>아레나를 위에서 밀어붙이면 풀리나</h3>
+        <p class="op-lead">"아레나를 넣으면 B/C가 넘는데, 위에서 밀어붙이지 않아 멈춰 있다"는 설명을 자주 듣습니다. 시의회 회의록(2026-10-30)과 보도로 세 부분을 나눠 보면 셋 다 그대로 받아들이기 어렵습니다. <span class="tag t-an">해석</span></p>
+        <div class="qas">
+          <div class="qa"><div class="qa-q">아레나가 B/C 1을 넘기는 답인가</div><div class="qa-a bad">1.02는 아레나 하나의 효과가 아님. 시설을 넣는 결정과 교통영향평가 반영 전에는 기본 분석 0.68을 바꾸기 어려움</div><details><summary>근거 보기</summary><p>시는 1을 넘으려면 활동인구가 약 3만 명 늘어야 한다고 역산해 사업시행자에게 방법을 물었습니다. 참여사 한 곳이 개발계획은 그대로 두고 교통영향평가의 원단위(시설 규모당 이용자 수)를 높은 유사 사례로 바꾸고 아레나 공용을 더해 활동인구를 늘려 냈습니다. 여기에 경사갱을 빼는 공사비 절감까지 더한 시나리오가 1.02입니다. 국장은 이 활동인구를 확정하려면 교통영향평가 등 재검토가 필요하다고 했습니다. 투자평가지침도 확실한 사업만 기본 수요로 넣습니다. 공연장은 공연 날에만 사람이 몰려 연평균 활동인구가 약합니다(<a href="#alt">아래</a>)</p></details></div>
+          <div class="qa"><div class="qa-q">아레나 없이 1을 넘길 길은 없나</div><div class="qa-a">아레나와 별개로 교통영향평가를 다시 하는 길과 재건축 시나리오가 거론됨. 교통영향평가 변경 착수 여부와 시나리오 결과 시점을 물어야 함</div><details><summary>근거 보기</summary><p>시가 직접 이 길을 찾고 있다고 했습니다. 국장은 "B/C를 올리는 방법을 여러 시나리오로 분석하기 위해 우선 용역을 중지"했고, 분당 신도시와 예정된 개발계획을 반영한 경제성도 분석 중이며, 1이 넘을 "희망이 보이면" 후속 절차를 밟겠다고 했습니다. 안 되면 기존 철도 노선 연장 타당성조사에 넣거나 주변 민자사업과 묶는 방법도 검토한다고 했습니다. AMC 측은 2026-06 역을 넣어 계산하면 활동인구가 10만 명 이상이 돼 경제성을 확보할 수 있다는 결과를 냈고, 시는 이를 공식으로 입증하려면 교통영향평가를 바꿔야 한다고 했습니다(<a href="https://www.kyeongin.com/article/1766351">경인일보 06-29</a>). 비슷한 예로 판교동역은 중간 0.84에서 장래 개발계획(분당 재건축 등)을 시나리오로 넣어 1.0 이상이 됐고, 8호선 판교 연장은 백현마이스 개발수요를 넣어 0.76에서 1.03이 됐습니다</p></details></div>
+          <div class="qa"><div class="qa-q">위에서 밀어붙이지 않아 멈췄나</div><div class="qa-a">요청은 이미 있었고, 정지는 시의 선택. 실제로는 건물 설계를 기다리는 구조라 지시 하나로 풀리지 않음. 부서끼리 미루는 모습은 원인보다 증상에 가까움</div><details><summary>근거 보기</summary><p>시는 2026-02 컨벤션센터 아레나 검토를 도시개발공사에 요청했고, 공사는 2월 "고려하지 않는다", 4월 "협약서에 없다"고 답했습니다. 국장이 밝힌 역 조사 정지(2026-02-11) 이유는 셋입니다. 국가교통DB 수정본 반영, 건물 설계와 역사가 겹쳐 건물 지하 공용을 검토하려면 건축 계획이 필요한 점, B/C를 올릴 시나리오 분석입니다. 건축설계 발주는 PFV 이사회에서 세 번 막혔습니다</p></details></div>
+        </div>
+        <p style="margin:14px 0 0"><b>그래서 "아레나를 하라"보다 이 셋을 묻는 편이 낫다고 봅니다.</b></p>
+        <ul class="tight">
+          <li>멈춘 역 조사를 언제, 어떤 조건으로 다시 시작하나 (<a href="#foi">청구 항목 5</a>)</li>
+          <li>분당 재건축 등을 넣은 시나리오 분석 결과를 언제 내나 (<a href="#foi">청구 항목 6</a>)</li>
+          <li>사업자가 바꿔 낸 원단위와 활동인구는 무엇을 근거로 했나 (<a href="#foi">청구 항목 4</a>)</li>
+        </ul>
+        <div class="src">근거: <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 2026-10-30</a> · <a href="https://www.m-i.kr/news/articleView.html?idxno=2012732">매일일보</a> · <a href="https://www.kyeonggi.com/article/20260223580430">경기일보 2026-02-23</a> · <a href="https://www.kyeongin.com/article/1773717">경인일보 2026-10-29</a> · <a href="https://kyeonggi.com/article/20251230580293">경기일보 2025-12-30</a> · <a href="https://www.kyeonggi.com/article/20261118580520">경기일보 2026-11-18</a> · <a href="https://v.daum.net/v/20260212114732760">조사 정지 보도 02-12</a></div>
+      </div>
+
+      <div class="block" id="arena-plan">
+        <h3>아레나를 넣으면 개발계획을 바꿔야 하나</h3>
+        <p class="op-lead">"컨벤션을 공연도 하는 하이브리드형으로 지으면 개발계획 변경이 아니다"라는 주장이 있습니다. 법령 원문과 맞춰 보면 <b>개발계획 변경이 걸림돌이라는 말은 근거가 약합니다.</b> 실제 관문은 다른 곳에 있습니다. <span class="tag t-an">해석</span></p>
+        <div class="qas">
+          <div class="qa"><div class="qa-q">면적·용적률이 그대로면 변경 대상이 아니다</div><div class="qa-a">전시컨벤션 블록의 용도·면적·용적률을 그대로 두고 공연 기능을 넣으면 위 항목에 걸리지 않음. 문화시설계획을 고치더라도 경미한 변경으로 볼 여지가 큼</div><details><summary>근거 보기</summary><p>도시개발법 시행령 제7조는 개발계획을 바꿀 때 "경미한 변경이 아닌 경우"만 열거합니다. 구역 면적 변경, 12m 이상 도로 신설·폐지, 기반시설 면적 10%(공원·녹지 5%) 이상 증감, 수용예정인구 10% 이상 증감, 용적률 5% 이상 증가, 토지이용계획 용도별 면적 10% 이상 증감(1천㎡ 이상) 등입니다. 개발계획에는 "전시장·공연장 등의 문화시설계획"도 들어갑니다(제8조)</p></details></div>
+          <div class="qa"><div class="qa-q">공연장은 MICE 시설 체계 안에 있다</div><div class="qa-a">공연과 회의를 한 시설에서 할 수 있다는 근거는 됨. 다만 이 법은 국제회의시설을 분류하는 법이고, 개발계획 변경 여부는 도시개발법이 정하므로 직접 근거는 아님</div><details><summary>근거 보기</summary><p>국제회의산업법 시행령 제3조 제3항은 호텔연회장·공연장·체육관 등이 200명 이상 대회의실과 30명 이상 중·소회의실 3실 이상을 갖추면 "준회의시설"로 봅니다. 제4조는 500석 이상 공연장을 국제회의집적시설에 넣습니다</p></details></div>
+          <div class="qa"><div class="qa-q">그러니 협의만 하면 된다</div><div class="qa-a bad">법 절차보다 결정이 관문. 도개공은 "협약서에 없다"고 했고, 결정하는 PFV 이사회는 2 : 2로 설계 계약도 1년 넘게 못 정함</div><details><summary>근거 보기</summary><p>남는 절차가 있습니다. 지구단위계획의 허용 용도(공개 자료로 확인 못 함), 실시계획 변경(도시개발법 제17조, 경미한지는 시행규칙 기준), 교통영향평가 변경 여부. 시는 아레나 활동인구가 B/C 기본 수요로 들어가려면 교통영향평가 등으로 다시 검토해야 한다고 했습니다</p></details></div>
+        </div>
+        <ul class="tight" style="margin-top:12px">
+          <li><b>그래서 이 주장의 쓸모는</b> "개발계획을 바꿔야 해서 안 된다"는 반론을 막는 데 있습니다. 하이브리드형이면 법 절차가 크게 늘지 않으니, 남은 것은 공공과 민간이 하기로 정하는 일입니다.</li>
+          <li><b>정할 시점은 560억 원 설계 입찰 공고 전</b>입니다. 과업 조건에 공연을 받는 가변형 홀과 역 공간을 함께 넣어 달라는 요구가 같은 문서 한 장으로 갑니다(<a href="#design">구조 탭</a>).</li>
+          <li>최종 판단은 실시계획인가 도서, 지구단위계획, 인가권자(성남시)의 해석에 달려 있습니다. 시나 도개공이 "개발계획 변경이 필요하다"고 공식적으로 말한 기록은 찾지 못했습니다.</li>
+        </ul>
+        <div class="src">근거: <a href="https://www.law.go.kr/법령/도시개발법시행령">도시개발법 시행령 제7조·제8조</a> · <a href="https://www.law.go.kr/법령/도시개발법">도시개발법 제17조</a> · <a href="https://www.law.go.kr/법령/국제회의산업육성에관한법률시행령">국제회의산업법 시행령 제3조·제4조</a> · <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 10-30</a> · <a href="https://www.m-i.kr/news/articleView.html?idxno=2012732">매일일보</a></div>
       </div>
 
       <div class="block" id="alt">
@@ -1670,7 +1767,7 @@
     ['2026-02', 'dev', '시, 컨벤션센터 아레나 유치 긍정 검토를 공사에 요청', [['경기일보', 'https://www.kyeonggi.com/article/20260223580430']]],
     ['2026-03-18', 'civ', '시의회에서 「백현마이스역(가칭) 조속 추진 촉구 결의」 낭독', [['시의회 영상', 'https://www.youtube.com/watch?v=skGqhtNJs9s']]],
     ['2026-04', 'dev', '450억 원 설계 수의계약 안건, PFV 이사회 부결', [['경기일보', 'https://www.kyeonggi.com/article/20261118580520']]],
-    ['2026-05-06', 'rail', '용역사, 아레나 안 중간 검토 B/C 1.02를 "대외비" 메일로 시에 보냄', [['회의록', MINUTES]]],
+    ['2026-05-06', 'rail', '용역사, 사업자 변경안(아레나 공용 포함) 중간 검토 B/C 1.02를 "대외비" 메일로 시에 보냄', [['회의록', MINUTES]]],
     ['2026-06-03', 'civ', '지방선거. 시장 재선, 시의회 민주 18 · 국민의힘 14', [['경인일보', 'https://www.kyeongin.com/article/1764985'], ['경인일보', 'https://www.kyeongin.com/article/1765001']], 1],
     ['2026-06-29', 'rail', '시, 경제성 확보 위해 교통영향평가 변경 추진', [['경인일보', 'https://www.kyeongin.com/article/1766351']]],
     ['2026-08', 'dev', '760억 원 설계계약 승계 안건, AMC 이사회 통과 못 함', [['경기일보', 'https://www.kyeonggi.com/article/20261118580520']]],
