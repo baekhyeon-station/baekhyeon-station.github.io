@@ -404,6 +404,10 @@
   .news a:hover, .media a:hover { color: var(--accent); border-color: var(--line); }
   .media { gap: 0 24px; }
   .media .k { background: none !important; border: 1px solid currentColor; padding: 0 5px; }
+  #eia-summaries, #faq { scroll-margin-top: 64px; }
+  .eia-summary { border-top: 1px solid var(--line); padding: 14px 0; }
+  .eia-summary h4 { margin: 0 0 6px; font-size: 16px; }
+  .eia-summary p { margin: 6px 0 0; }
   .cta { gap: 24px; }
   .cta a { background: none; border: 0; border-radius: 0; box-shadow: none; border-top: 2px solid var(--ink); padding: 12px 0 0; }
   .cta a:hover b { color: var(--accent); }
@@ -692,6 +696,7 @@
       </div>
     </div>
     <p class="why-key">풀리는 곳은 하나입니다. 다시 발주할 <b>560억 원 설계 입찰의 과업 조건</b>에 역 공간을 넣으면 두 갈래가 함께 움직입니다. <span class="tag t-an">해석</span></p>
+    <p class="src"><a href="https://www.kyeonggi.com/article/20261118580520">설계 안건 부결</a> · <a href="https://www.kyeonggi.com/article/20261118580526">민간의 자금조달 입장</a> · <a href="https://www.kyeongin.com/article/1759042">역 조사 정지</a></p>
   </div>
 
   <div class="block" id="gates">
@@ -699,8 +704,9 @@
     <div class="gates">
       <a href="#design"><span class="no">1</span><b>560억 원 설계 입찰 공고</b><span class="st wait">공고 전</span><small>민간과 도개공이 경쟁입찰로 가자는 데 의견을 모았다는 보도(11-18). 11-27 기준 공고 없음. 기존 설계사는 가처분을 예고</small></a>
       <a href="#levers"><span class="no">2</span><b>과업 조건에 역 대합실 공간·연결 통로가 들어가나</b><span class="st stop">미공개</span><small>설계가 끝난 뒤에는 지하에 역 공간을 만들기 훨씬 어렵습니다. 공공 측 입장은 시가 정할 수 있음</small></a>
-      <a href="#push"><span class="no">3</span><b>멈춘 역 조사 재개와 B/C 시나리오 결과</b><span class="st wait">시점 미정</span><small>시장 "조속한 시일 내 재개 예정"(10-30). 분당 재건축 등을 넣은 시나리오 분석 중</small></a>
+      <a href="#push"><span class="no">3</span><b>멈춘 역 조사 재개와 B/C 시나리오 결과</b><span class="st wait">시점 미정</span><small>시의회 10-30 답변에서 시장은 조사 재개 예정, 국장은 분당 재건축 등을 반영한 시나리오 분석 중이라고 설명</small></a>
     </div>
+    <p class="src"><a href="https://www.kyeonggi.com/article/20261118580520">설계 경쟁입찰 보도</a> · <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">조사 재개 시정질문 회의록</a></p>
   </div>
 
   <div class="block">
@@ -726,6 +732,7 @@
       <a href="https://www.kyeonggi.com/article/20261118580526"><span class="dt">11-18</span><span>토지매매 조건을 두고 공공·민간 이견, 사업 곳곳 제동</span></a>
       <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859"><span class="dt">10-30</span><span>시정질문: 시장 "조속한 시일 내 재개 예정", 국장 B/C 0.68~1.02 공개</span></a>
     </div>
+    <p class="src"><a href="#faq">자주 묻는 질문: 조사 중지·B/C·설계 순서</a></p>
   </div>
 
   <div class="block cta">
@@ -802,7 +809,7 @@
           <li>신분당선은 부지 <b>동쪽 아래</b>를 지납니다(지도 자료 기준 근사).</li>
           <li>전시컨벤션은 V자 부지의 <b>남동쪽 끝</b>, 선로와 가까운 쪽입니다.</li>
           <li>보행교 세 개가 카페거리(북), 수내역(남동), 잡월드(남)로 이어집니다.</li>
-          <li><b>공개된 설계 자료 어디에도 역 공간은 그려져 있지 않습니다.</b> 환경영향평가서의 건축계획에도 없습니다(<a href="#buildings">아래</a>).</li>
+          <li><b>공개된 블록별 건축계획표에는 역 대합실과 연결 통로가 표시되지 않습니다.</b> <a href="#buildings">블록별 건물 계획 보기</a></li>
         </ul>
       </div>
     </div>
@@ -854,12 +861,12 @@
       </tbody>
     </table></div>
     <ul class="tight" style="margin-top:12px">
-      <li><b>철도가 이미 지하를 지납니다.</b> 같은 평가서(보완, 2025-11)는 "사업지구 지하로 신분당선 및 고속철도(GTX, KTX 병행)가 지나가고" 있고, 이 때문에 "지하층 건축계획에 일부 구간 제약"이 있다고 적었습니다.</li>
-      <li><b>계획 방향에는 신분당선이 있지만, 건축계획 표에는 역이 없습니다.</b> 평가서는 "사업지구 내에 관통하고 있는 신분당선과 접근체계 형성 고려"를 계획 방향으로 적었습니다. 그러나 블록별 건축개요에는 역 대합실이나 연결 통로가 없습니다.</li>
-      <li><b>아직 바뀔 수 있는 숫자입니다.</b> 평가서는 이 건축개요를 "기본계획"이라 하고 실시설계에서 바뀔 수 있다고 적었습니다. 이것을 확정하는 일이 560억 원 설계입니다(<a href="#design">구조 탭</a>).</li>
-      <li>시가 말한 "대합실 자리와 겹치는 지하 4층 주차장"이 어느 블록인지는 공개 자료로 확인하지 못했습니다. 그림은 층수만 같은 축척으로 비교한 것이고, 철도의 깊이와 위치는 그리지 않았습니다.</li>
+      <li><b>철도가 이미 지하를 지납니다.</b> 보완서는 신분당선과 고속철도(GTX·KTX 병행)가 부지 지하를 지나며, 이 때문에 지하층 건축계획의 일부 구간에 제약이 있다고 설명합니다. <a href="docs/eia/2025-11-bowan-ch2-adequacy.pdf#page=5">보완 PDF 5쪽 · 교통현황</a> · <a href="docs/eia/2025-11-bowan-ch2-adequacy.pdf#page=7">PDF 7쪽 · 표 2.1-2</a></li>
+      <li><b>보완서의 개발 방향에는 신분당선 접근 검토가 들어 있습니다.</b> 본안의 블록별 건축계획표에는 역 대합실이나 연결 통로가 표시되지 않습니다. <a href="docs/eia/2025-11-bowan-ch2-adequacy.pdf#page=28">보완 PDF 28쪽 · 표 2.1-10</a> · <a href="docs/eia/2025-08-bonan-ch2-overview.pdf#page=8">본안 PDF 8~12쪽 · 표 2.4-3~2.4-7</a></li>
+      <li><b>층수와 면적은 기본계획의 수치입니다.</b> 실시설계에서 달라질 수 있습니다. <a href="docs/eia/2025-08-bonan-ch2-overview.pdf#page=8">본안 PDF 8쪽 · 건축계획(안)</a> · <a href="#design">설계 계약 경위</a></li>
+      <li>성남시는 지하 4층 규모로 계획된 주차장이 역 대합실 자리와 겹친다고 설명했습니다. 어느 블록인지는 공개 자료로 확인하지 못했습니다. 위 도식은 건물의 층수를 비교합니다. <a href="https://www.kyeongin.com/article/1759042">경인일보 2026-02-12 · 성남시 설명</a></li>
     </ul>
-    <div class="src">근거: 환경영향평가정보지원시스템(EIASS) <a href="https://www.eiass.go.kr/biz/eiass/search/viewForChoan.do?EIA_CD=HG2024A011&amp;EIA_SEQ=45311&amp;TAB_GUBUN=1">백현마이스 도시개발사업</a> 환경영향평가서 본안 제2장 사업의 개요(표 2.4-3~2.4-7), 보완 제2장 계획의 적정성(표 2.1-1·2.1-2). 원문 사본: <a href="docs/eia/2025-08-bonan-ch2-overview.pdf">본안 사업의 개요(PDF)</a> · <a href="docs/eia/2025-11-bowan-ch2-adequacy.pdf">보완 계획의 적정성(PDF)</a></div>
+    <div class="src">환경영향평가정보지원시스템(EIASS) <a href="https://www.eiass.go.kr/biz/eiass/search/viewForChoan.do?EIA_CD=HG2024A011&amp;EIA_SEQ=45311&amp;TAB_GUBUN=1">백현마이스 도시개발사업 원문정보</a> · <a href="#eia-summaries">환경영향평가 자료 3건 요약</a></div>
   </div>
 
   <div class="block" id="transit">
@@ -913,7 +920,7 @@
       <div class="firm-chain">
         <div class="fc"><b>공모 당선 컨소시엄</b><span>메리츠증권 · DL이앤씨 · 태영건설 · 삼성증권 등</span></div>
         <div class="fc-ar">↓ 설계 주관</div>
-        <div class="fc design"><b>행림건축 (주관) · 희림 (공동)</b><span>블로그 패널에는 AA아키그룹도 함께 표기 · "랜드마크 전시컨벤션", "6링크 10브릿지"</span></div>
+        <div class="fc design"><b>행림건축 (주관) · 희림 (공동)</b><span>공모 패널에는 AA아키그룹도 함께 표기 · "랜드마크 전시컨벤션", "6링크 10브릿지". <a href="https://blog.naver.com/museumsu1/223983508231">설계 패널</a></span></div>
         <div class="fc-ar">↓ 2023-08 설계 계약 760억 원 (PFV 설립 전, 민간 측 체결)</div>
         <div class="fc pfv"><b>성남마이스PFV · AMC</b><span>계약을 넘겨받아야 하지만 이사회(공공 2 : 민간 2)에서 승계가 막힘</span></div>
         <div class="fc-ar">↓ 2026-11 보도</div>
@@ -1053,7 +1060,7 @@
 
   <div class="block">
     <h3>서로 물려 있는 순서 <span class="tag t-an">해석</span></h3>
-    <p style="margin:0">각자 다른 쪽이 먼저 정해지기를 기다립니다. "국토부 승인이 나야 설계할 수 있다"고 말한 쪽은 없습니다. 민간은 오히려 "건축설계는 어떤 방식으로든 즉시 발주해야 한다"는 입장입니다.</p>
+    <p style="margin:0">각자 다른 쪽이 먼저 정해지기를 기다립니다. "국토부 승인이 나야 설계할 수 있다"고 말한 쪽은 없습니다. 민간은 오히려 "건축설계는 어떤 방식으로든 즉시 발주해야 한다"는 입장입니다. <a href="https://www.kyeonggi.com/article/20261118580520">경기일보 · 민간 입장</a></p>
     <div class="cycle">
       <svg viewBox="0 0 360 250" role="img" aria-label="역 조사, 건물 설계, 역 신설 여부가 서로를 기다리는 순환 구조">
         <rect x="120" y="10" width="120" height="52" rx="8" class="box-pub"/>
@@ -1093,7 +1100,7 @@
     <h4 style="margin:18px 0 4px">어떻게 막혔나</h4>
     <ol class="hist" style="margin-top:6px">
       <li><span class="dt">2023-04</span>메리츠증권 컨소시엄은 공모 제안 설계를 희림·행림건축·AA아키그룹에 맡김. 6월 우선협상대상자 선정 뒤 행림이 설계 주관, 희림이 공동 수행으로 발표 <a href="https://www.dnews.co.kr/uhtml/view.jsp?idxno=202304051344083400064">대한경제 04-05</a> · <a href="https://www.dnews.co.kr/uhtml/view.jsp?idxno=202306011647009370393">06-01</a></li>
-      <li><span class="dt">2023-08</span>PFV가 만들어지기 전, 컨소시엄 참여사 J산업이 "H건축·A건축 등 3개사"와 760억 원 설계 수의계약. 경기일보는 계약 상대를 "공모 당선작을 낸 A컨소시엄"으로 씀. 공모 설계팀 3곳과 숫자·머리글자가 맞지만, 업체명을 밝힌 보도는 없음 <a href="https://v.daum.net/v/x13Llt6FTx">경인일보 2025-07-17</a></li>
+      <li><span class="dt">2023-08</span>PFV가 만들어지기 전, 컨소시엄 참여사 J산업이 "H건축·A건축 등 3개사"와 760억 원 설계 수의계약. <a href="https://v.daum.net/v/x13Llt6FTx">경인일보 2025-07-17</a> · 경기일보는 계약 상대를 "공모 당선작을 낸 A컨소시엄"으로 씀. <a href="https://www.kyeonggi.com/article/20261118580520">경기일보 2026-11-18</a> · 공모 설계팀 3곳과 숫자·머리글자가 맞지만, 업체명을 밝힌 보도는 없음</li>
       <li><span class="dt">2025-06</span>공사 요구로 한 검증에서 적정 설계비 약 560억 원 산정(당초보다 약 200억 원 적음)</li>
       <li><span class="dt">2025-07</span>그해 6월 취임한 도개공 사장이 3개사 중 H건축 한 곳과 224억 원(561억 원의 40%) 수의계약을 다시 추진. 시가 제동을 걸고 사장에게 구두 주의하며 경쟁입찰 원칙을 강조 <a href="https://v.daum.net/v/x13Llt6FTx">경인일보</a></li>
       <li><span class="dt">2025-10-01</span>PFV 이사회, A컨소시엄 설계 계약 안건 부결. 이사회가 2 : 2라 두 명이 반대하면 통과되지 않음 <a href="https://www.kyeonggi.com/article/20261118580520">경기일보</a></li>
@@ -1109,13 +1116,14 @@
         <tr><th>이유</th><td data-l="수의계약 쪽">공모 당선자가 계약을 잇는 것이 업계 관례. 업무 연속성과 설계 저작권. 협약상 건축설계 등 사업계획 수립은 민간 권한. A컨소시엄은 공모 설계·사업계획서를 만들었고, 실시계획인가 때 AMC 요청으로 경관심의도 지원</td><td data-l="경쟁입찰 쪽">PFV 설립 전 민간이 임의로 맺은 사적 계약을 공공 출자 PFV가 검증 없이 이을 법적 근거가 없음. 760억 원을 받았다면 특혜·배임. 450억 원도 경쟁 없이 특정 업체에 주는 방식. 공개입찰은 A컨소시엄을 배제하는 것이 아니라 누구에게나 기회를 주는 것</td></tr>
       </tbody>
     </table></div>
-    <p style="margin:10px 0 0">도개공은 지연의 본질이 설계 방식이 아니라 PFV 운영자금 고갈이라고 봅니다. PFV가 기존 용역 잔금과 새 설계 발주 계약금도 마련하지 못한 것으로 전해진다고 밝혔습니다. 민간은 "설계가 진행되면 입주 의향사들의 도면 요구를 맞출 수 있어 PF 요건을 채우는 분수령이 된다"고 말합니다.</p>
+    <p style="margin:10px 0 0">도개공은 지연의 본질이 설계 방식이 아니라 PFV 운영자금 고갈이라고 봅니다. PFV가 기존 용역 잔금과 새 설계 발주 계약금도 마련하지 못한 것으로 전해진다고 밝혔습니다. <a href="https://www.isdc.co.kr/board/photo/boardPhotoView.asp?HiddenState=VIEW&amp;HiddenCode=2121&amp;HiddenBbsNo=3">도개공 입장문</a></p>
+    <p style="margin:6px 0 0">민간은 "설계가 진행되면 입주 의향사들의 도면 요구를 맞출 수 있어 PF 요건을 채우는 분수령이 된다"고 말합니다. <a href="https://www.kyeonggi.com/article/20261118580520">경기일보 · 민간 입장</a></p>
 
     <h4 style="margin:18px 0 4px">민간이 필요하다고 말한 것</h4>
     <ul class="tight">
       <li><b>무엇을 지을지 확정.</b> 공사비를 못 정하는 이유로 세 가지를 직접 꼽았습니다. 건축설계, 역 연결 공사(대합실 공간과 연결 공사를 누가 어디에 얼마에 하는지), 아레나를 넣는지 여부.</li>
       <li><b>그다음 순서.</b> 공사비가 정해지면 총사업비를 확정하고, 그때 토지대금 약 5,500억 원의 조달계획을 내겠다고 합니다. 그 전에는 토지계약 조건이 갖춰지지 않아 계약할 의무가 없다는 입장입니다.</li>
-      <li><b>설계 발주 자체.</b> "건축설계는 어떤 방식으로든 즉시 발주해야 한다"고 했고, 실제로 경쟁입찰 방향에 의견을 모았습니다.</li>
+      <li><b>설계 발주 자체.</b> "건축설계는 어떤 방식으로든 즉시 발주해야 한다"고 했고, 경쟁입찰 방향에 의견을 모았다고 보도됐습니다. <a href="https://www.kyeonggi.com/article/20261118580520">경기일보 2026-11-18</a></li>
     </ul>
 
     <h4 style="margin:18px 0 4px">역은 이 교착에 두 번 걸려 있습니다</h4>
@@ -1200,7 +1208,7 @@
       <button aria-pressed="false" data-show="all">성남 신설역 전체</button>
     </div>
     <div class="bc-group">
-      <div class="bc-gh">백현마이스역 · 신분당선<span>교통도로국장 답변, 시의회 2026-10-30</span></div>
+      <div class="bc-gh">백현마이스역 · 신분당선<span><a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 2026-10-30 · 교통도로국장 답변</a></span></div>
       <div class="bc-row" title="교통영향평가 기준 순수 경제성"><div class="bc-l">교통영향평가 기준<small>기본 분석</small></div><div class="bc-track" style="--v:.68"><div class="bc-bar"></div><span class="bc-v">0.68</span></div></div>
       <div class="bc-row" title="경사갱을 빼고 건물 지하 공간을 역과 함께 쓰는 공사비 절감안"><div class="bc-l">경사갱 빼고 건물 지하 공용<small>공사비 절감안</small></div><div class="bc-track" style="--v:.81"><div class="bc-bar"></div><span class="bc-v">0.81</span></div></div>
       <div class="bc-row" title="사업시행자 참여사가 원단위를 바꿔 제출한 활동인구(아레나 공용 포함), 경사갱 포함"><div class="bc-l">사업자 활동인구 · 경사갱 포함<small>시나리오</small></div><div class="bc-track" style="--v:.85"><div class="bc-bar sc"></div><span class="bc-v">0.85</span></div></div>
@@ -1208,17 +1216,17 @@
       <p class="bc-note" style="margin:6px 0 0;font-size:13px;color:var(--muted)"><b>경사갱</b>은 땅 위에서 깊은 터널까지 비스듬히 파 내려가는 작업용 통로입니다. 장비를 넣고 파낸 암석을 꺼내는 데 쓰고, 공사 뒤에는 환기·대피로로 쓰기도 합니다. 시는 이 통로를 따로 파지 않고 백현마이스 건물 지하 공간을 역과 함께 쓰는 안을 검토해 공사비를 줄였습니다. 그래서 이 안은 건물 설계가 정해져야 확정됩니다.</p>
     </div>
     <div class="bc-group">
-      <div class="bc-gh">판교동역(미르공원) · 월판선<span>경인일보 2026-08-18 · 10-29</span></div>
+      <div class="bc-gh">판교동역(미르공원) · 월판선<span><a href="https://www.kyeongin.com/article/1769185">경인일보 2026-08-18</a> · <a href="https://www.kyeongin.com/article/1773717">10-29</a></span></div>
       <div class="bc-row" title="중간 결과, 사업비 1,465억 원"><div class="bc-l">중간 결과<small>기본 분석</small></div><div class="bc-track" style="--v:.84"><div class="bc-bar"></div><span class="bc-v">0.84</span></div></div>
       <div class="bc-row" title="성남여수2·금토2 공공주택지구 지정 전제"><div class="bc-l">주택지구 지정 전제<small>시나리오 · 미확정</small></div><div class="bc-track" style="--v:.93"><div class="bc-bar sc"></div><span class="bc-v">0.93</span></div></div>
       <div class="bc-row" title="장래 개발계획 반영 시나리오. 정확한 값 미공개"><div class="bc-l">최종 결과<small>시나리오 · 10-29</small></div><div class="bc-track" style="--v:1.0"><div class="bc-bar sc open"></div><span class="bc-v">1.0 이상</span></div></div>
     </div>
     <div class="bc-group bc-extra bc-hide">
-      <div class="bc-gh">도촌야탑역 · 수서~광주선<span>경인일보 2026-10-30</span></div>
+      <div class="bc-gh">도촌야탑역 · 수서~광주선<span><a href="https://www.kyeongin.com/article/1773767">경인일보 2026-10-30</a></span></div>
       <div class="bc-row"><div class="bc-l">최종 결과</div><div class="bc-track" style="--v:.46"><div class="bc-bar"></div><span class="bc-v">0.46</span></div></div>
     </div>
     <div class="bc-group bc-extra bc-hide">
-      <div class="bc-gh">참고: 8호선 판교 연장<span>경기일보 2025-12-30</span></div>
+      <div class="bc-gh">참고: 8호선 판교 연장<span><a href="https://kyeonggi.com/article/20251230580293">경기일보 2025-12-30</a></span></div>
       <div class="bc-row"><div class="bc-l">이전 분석</div><div class="bc-track" style="--v:.76"><div class="bc-bar"></div><span class="bc-v">0.76</span></div></div>
       <div class="bc-row" title="백현마이스 등 성남 개발사업 수요 반영"><div class="bc-l">백현마이스 등 수요 반영</div><div class="bc-track" style="--v:1.03"><div class="bc-bar"></div><span class="bc-v">1.03</span></div></div>
     </div>
@@ -1241,7 +1249,7 @@
       <li><span class="dt">2026-09-04</span>오종길 의원: "선거용 구호에 그쳐선 안 된다". 1.0 이상이 정식 용역 결과인지 시나리오인지 설명 요구 <a href="https://www.vision21.kr/news/article.html?no=615085">비전21</a></li>
       <li><span class="dt">2026-10-30</span>서은경 의원: 누구에게 들었는지 밝히라고 요구하며 공직선거법(제85조·제250조) 문제를 제기. 시장: 누구에게 들었는지 "기억을 잘 못 하겠다", "1.0이다 단정한 게 전혀 아니다". 1.02 메일은 6월 복귀 후 부서 보고로 확인했다고 답변. 국장: 기본 분석 0.68. 1.02는 사업시행자 참여사가 원단위를 바꿔 낸 활동인구에, 경사갱을 빼고 건물 지하를 역과 함께 쓰는 공사비 절감까지 더한 시나리오 <a href="https://www.m-i.kr/news/articleView.html?idxno=2012732">매일일보</a> · <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">회의록</a></li>
     </ol>
-    <p style="margin:6px 0 0">1.02라는 숫자는 용역사 메일에 실제로 있습니다. 다만 아레나 공용, 높게 바꾼 원단위, 경사갱 제외를 모두 더한 <b>중간 시나리오</b>이고, 아레나 하나의 효과가 아닙니다. 공식 기본 분석은 0.68입니다.</p>
+    <p style="margin:6px 0 0">시의회 답변에 따르면 용역사 메일의 1.02는 아레나 공용, 높게 바꾼 원단위, 경사갱 제외를 모두 더한 <b>중간 시나리오</b>입니다. 기본 분석은 0.68입니다. <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 · 시나리오별 답변</a></p>
   </div>
 
   <div class="block">
@@ -1250,9 +1258,9 @@
     <div class="measure">
       <div><h4>계산에 들어가는 것</h4><ul>
         <li>역 덕분에 아끼는 시간. 비교 기준은 "역이 없어도 판교역(약 1.3km)·정자역(약 1.8km)에서 셔틀·도보로 온다"입니다. 그래서 방문객 수가 아니라 아끼는 몇 분이 편익이 됩니다. <span class="tag t-an">해석</span></li>
-        <li>판교·정자역에서 옮겨 오는 이용자는 새 편익으로 치지 않습니다.</li>
-        <li>신분당선을 그냥 지나가던 승객이 정차 때문에 잃는 시간. 지침은 이것을 <b>손실(음의 편익)</b>로 넣게 합니다.</li>
-        <li>운행 중인 깊은 터널을 넓히는 공사비. 작업용 통로(경사갱)를 따로 파지 않고 건물 지하를 함께 쓰면 공사비가 줄어, 기본 0.68이 0.81이 됩니다.</li>
+        <li>판교·정자역에서 새 역으로 옮겨 오는 사람은 기존 철도 이용자입니다. 새 역을 써서 줄어드는 접근 시간과 비용은 편익에 포함합니다. <a href="https://www.codil.or.kr/filebank/files/202209/helpdesk/BBS_202209061151471492.pdf?atchFileId=FILE_000000000009664&amp;fileSn=1#page=281">투자평가지침 PDF 281쪽 · 접근성 향상 편익</a></li>
+        <li>신분당선을 그냥 지나가던 승객이 정차 때문에 잃는 시간. 지침은 이것을 <b>손실(음의 편익)</b>로 넣게 합니다. <a href="https://www.codil.or.kr/filebank/files/202209/helpdesk/BBS_202209061151471492.pdf?atchFileId=FILE_000000000009664&amp;fileSn=1#page=281">투자평가지침 PDF 281쪽</a></li>
+        <li>운행 중인 깊은 터널을 넓히는 공사비. 작업용 통로(경사갱)를 따로 파지 않고 건물 지하를 함께 쓰면 공사비가 줄어, 기본 0.68이 0.81이 됩니다. <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 · 국장 답변</a></li>
         <li>확정된 계획의 수요. 아레나처럼 정해지지 않은 계획은 시나리오에만 들어갑니다.</li>
       </ul></div>
       <div class="out"><h4>계산에 들어가지 않는 것</h4><ul>
@@ -1294,7 +1302,7 @@
       <li><b>운행을 멈출 수 없습니다.</b> 열차가 다니지 않는 심야 몇 시간에만 작업할 수 있어 공기와 공사비가 늘어납니다.</li>
       <li><b>극경암입니다.</b> 단단한 암반이라 작은 충격도 옆 터널에 전달될 수 있습니다.</li>
       <li><b>민간이 운영하는 노선입니다.</b> 안전을 입증하지 못하면 운영 측이 공사를 받아들이지 않을 수 있다는 보도가 있습니다.</li>
-      <li><b>위 땅이 비어 있지 않습니다.</b> 대합실 자리에 개발사업의 지하 4층 주차장이 계획돼 있습니다. 조사가 멈춘 직접 이유입니다.</li>
+      <li><b>대합실 자리와 지하주차장 계획이 겹칩니다.</b> 성남시는 지하 4층 규모의 주차장과 대합실이 겹쳐 건축계획 변경을 요청하고 조사를 멈췄다고 설명했습니다. <a href="https://www.kyeongin.com/article/1759042">경인일보 2026-02-12 · 성남시 설명</a></li>
       <li><b>국가 지원이 없습니다.</b> 철도건설법 시행령 제22조는 건설 중인 노선의 역은 국가가 일부를 부담할 여지를 두지만, 이미 다니는 노선의 역은 요청한 쪽이 전액 냅니다. 대안으로 지선(우회 선로) 공법도 거론됩니다.</li>
     </ul>
     <p style="margin:10px 0 0">같은 신분당선의 만남의광장역(청계산입구~양재시민의숲) 요구에서는 인근 개발사업자가 원인자 부담으로 500억 원을 먼저 내기로 했다고 서울시가 밝혔습니다(2024-02). 개발사업이 역 비용 일부를 맡는 방식이 실제로 거론된 예입니다. 개통 여부는 확인하지 못했습니다.</p>
@@ -1412,11 +1420,12 @@
 8. 「성남시 도시교통정비 기본계획(변경) 및 중기계획 수립 용역」(2027-05 완료 예정)의 과업지시서 중 백현마이스 개발, 백현마이스역 신설, 판교역 환승(8호선 연장·월곶판교선) 관련 과업 내용과 현재까지의 검토 자료
 
 공개 방법: 전자파일(정보통신망)</pre></div>
-    <div class="src">진행 중인 용역 자료는 "의사결정 과정에 있는 사항"(정보공개법 제9조 제1항 제5호)을 이유로 비공개될 수 있습니다. 그러면 공개 가능한 부분만이라도 공개해 달라고 하거나, 결정 통지를 받은 날부터 30일 안에 이의신청할 수 있습니다.</div>
+    <div class="src">진행 중인 용역 자료는 "의사결정 과정에 있는 사항"을 이유로 비공개될 수 있습니다(<a href="https://www.law.go.kr/법령/공공기관의정보공개에관한법률/제9조">정보공개법 제9조</a>). 공개 가능한 부분만 공개해 달라고 하거나, 결정 통지를 받은 날부터 30일 안에 이의신청할 수 있습니다(<a href="https://www.law.go.kr/법령/공공기관의정보공개에관한법률/제14조">제14조</a> · <a href="https://www.law.go.kr/법령/공공기관의정보공개에관한법률/제18조">제18조</a>).</div>
   </div>
 
   <div class="block">
     <h3>직접 보는 1차 자료</h3>
+    <p class="src"><a href="#eia-summaries">환경영향평가 자료 요약과 PDF 쪽수</a></p>
     <div class="media">
       <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859"><span class="k r">회의록</span><span>시정질문 · 백현마이스역 답변<span class="d">2026-10-30</span></span></a>
       <a href="https://www.youtube.com/watch?v=SFCfoinYg58"><span class="k v">영상</span><span>5분발언 「타당성 용역 정상화 … 촉구」<span class="d">2026-11-20</span></span></a>
@@ -1426,18 +1435,43 @@
       <a href="https://www.youtube.com/watch?v=Ucj8LvMS6Hg"><span class="k v">영상</span><span>채널A · 신설 절차 착수 보도<span class="d">2025-01-17</span></span></a>
       <a href="https://www.seongnam.go.kr/bbs010501/372301"><span class="k p">시 발표</span><span>조사 중간보고회<span class="d">2025-06-25</span></span></a>
       <a href="https://www.seongnam.go.kr/bbs010501/379666"><span class="k p">시 발표</span><span>백현마이스 실시계획인가<span class="d">2026-01-30</span></span></a>
-      <a href="docs/eia/2025-08-bonan-ch2-overview.pdf"><span class="k r">평가서</span><span>환경영향평가 본안 · 사업의 개요(블록별 건축계획)<span class="d">2025-08</span></span></a>
-      <a href="docs/eia/2025-11-bowan-ch2-adequacy.pdf"><span class="k r">평가서</span><span>환경영향평가 보완 · 계획의 적정성(철도 관통)<span class="d">2025-11</span></span></a>
-      <a href="docs/eia/2024-09-scoping-decision.pdf"><span class="k r">평가서</span><span>환경영향평가 평가항목·범위 결정내용<span class="d">2024-09</span></span></a>
       <a href="https://www.isdc.co.kr/board/photo/boardPhotoList.asp?HiddenBbsNo=3"><span class="k p">공사 발표</span><span>성남도시개발공사 보도자료<span class="d">수시</span></span></a>
       <a href="https://www.codil.or.kr/filebank/files/202209/helpdesk/BBS_202209061151471492.pdf?atchFileId=FILE_000000000009664&fileSn=1"><span class="k r">지침</span><span>교통시설 투자평가지침 (B/C 기준)<span class="d">2022-09-02</span></span></a>
     </div>
   </div>
 
-  <div class="block">
+  <div class="block" id="eia-summaries">
+    <h3>환경영향평가 자료 3건 요약</h3>
+    <p class="src">쪽수는 표지를 포함해 각 PDF의 첫 장부터 셉니다. 쪽수 링크를 누르면 해당 근거가 있는 장이 열립니다.</p>
+    <article class="eia-summary">
+      <h4><a href="docs/eia/2025-08-bonan-ch2-overview.pdf">본안 제2장 · 사업의 개요 (2025-08, PDF)</a></h4>
+      <p>약 20.6만㎡ 부지에 전시컨벤션, 관광·숙박, 업무·복합업무 시설과 공원 등을 배치하는 토지이용계획입니다. <a href="docs/eia/2025-08-bonan-ch2-overview.pdf#page=5">PDF 5쪽 · 토지이용계획</a> · <a href="docs/eia/2025-08-bonan-ch2-overview.pdf#page=6">PDF 6쪽 · 토지이용계획도</a></p>
+      <p>다섯 블록의 건축 기본계획은 지상 15~29층, 지하 4~7층 규모입니다. 표에는 용도와 주차 대수가 나오며 대합실·연결 통로는 표시되지 않습니다. <a href="docs/eia/2025-08-bonan-ch2-overview.pdf#page=8">PDF 8~12쪽 · 표 2.4-3~2.4-7</a></p>
+    </article>
+    <article class="eia-summary">
+      <h4><a href="docs/eia/2025-11-bowan-ch2-adequacy.pdf">보완 2.1절 · 계획의 적정성 (2025-11, PDF)</a></h4>
+      <p>신분당선과 고속철도(GTX·KTX 병행)가 부지 지하를 지납니다. 보완서는 철도 통과로 지하층 건축계획의 일부 구간에 제약이 있다고 설명합니다. <a href="docs/eia/2025-11-bowan-ch2-adequacy.pdf#page=5">PDF 5쪽 · 교통현황</a> · <a href="docs/eia/2025-11-bowan-ch2-adequacy.pdf#page=7">PDF 7쪽 · 표 2.1-2</a></p>
+      <p>개발 방향에는 신분당선 접근체계를 고려한다고 적혀 있습니다. 이 표에는 역 대합실 위치나 연결 통로 계획이 제시되지 않습니다. <a href="docs/eia/2025-11-bowan-ch2-adequacy.pdf#page=28">PDF 28쪽 · 표 2.1-10</a></p>
+    </article>
+    <article class="eia-summary">
+      <h4><a href="docs/eia/2024-09-scoping-decision.pdf">평가항목·범위 결정내용 (2024-09, PDF)</a></h4>
+      <p>환경영향을 조사할 항목과 범위를 정한 문서입니다. 동식물은 종류에 따라 부지 경계에서 150~500m, 대기질과 소음·진동은 부지 주변 500m가 조사 범위입니다. <a href="docs/eia/2024-09-scoping-decision.pdf#page=9">PDF 9쪽 · 동식물·대기질</a> · <a href="docs/eia/2024-09-scoping-decision.pdf#page=10">PDF 10쪽 · 소음·진동</a></p>
+      <p>수질은 탄천 등 주변 수계를 포함합니다. 일조 영향도 사업지구와 주변 지역을 대상으로 평가하기로 했습니다. <a href="docs/eia/2024-09-scoping-decision.pdf#page=19">PDF 19쪽 · 평가범위와 방법</a></p>
+    </article>
+  </div>
+
+  <div class="block" id="faq">
     <h3>자주 묻는 질문</h3>
+    <details class="acc"><summary>역 사전타당성조사는 왜 멈췄나요? 역 신설이 취소된 건가요?</summary><div class="body" style="padding-left:16px"><p>성남시는 계획된 지하주차장이 역 대합실 자리와 겹쳐 건축계획 변경을 요청하고 조사를 일시 정지했다고 설명했습니다. 10월 시의회 답변에는 교통DB 수정본 반영과 경제성 시나리오 검토도 정지 사유로 나옵니다. 일시 정지는 취소 발표가 아니지만, 역 신설이 확정됐다는 뜻도 아닙니다. 실제 공사를 시작했다가 충돌한 상황은 아닙니다. <a href="https://www.kyeongin.com/article/1759042">경인일보 · 성남시 설명</a> · <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 · 정지 사유</a></p></div></details>
+    <details class="acc"><summary>마이스 개발사업의 총사업비가 확정돼야 역 B/C를 계산할 수 있나요?</summary><div class="body" style="padding-left:16px"><p>아닙니다. 민간이 자금조달을 설명하며 말하는 총사업비는 마이스 개발사업 전체 비용입니다. 역 B/C의 비용(C)은 역 신설로 추가되는 건설비와 운영·유지비 등을 현재가치로 환산한 값입니다. 기본 분석 0.68은 추정 비용으로 계산한 값이며 최종 비용 확정을 뜻하지 않습니다. 건물 지하를 함께 써서 별도 경사갱 공사를 줄이는 안은 0.81로 제시됐습니다. 실제 중복 공사를 없애는 것과 같은 공사비를 민간이 대신 내는 것은 다릅니다. 후자만으로 경제적 비용은 줄지 않습니다. <a href="https://www.kyeonggi.com/article/20261118580526">경기일보 · 민간의 총사업비 설명</a> · <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 · 비용별 시나리오</a> · <a href="https://www.codil.or.kr/filebank/files/202209/helpdesk/BBS_202209061151471492.pdf?atchFileId=FILE_000000000009664&amp;fileSn=1">교통시설 투자평가지침</a></p></div></details>
+    <details class="acc"><summary>건물 설계를 모두 끝내야 역 조사를 재개할 수 있나요?</summary><div class="body" style="padding-left:16px"><p>사전타당성조사는 가정을 두고 비용과 수요를 분석할 수 있습니다. 실제로 기본 분석 0.68이 나왔습니다. 다만 주차장과 대합실의 간섭을 없애는 건축계획, 건물 지하를 역 공사에 함께 쓰는 범위가 정해지면 비용 추정이 달라질 수 있습니다. 성남시는 건축계획 변경을 요청했지만, 건물의 모든 실시설계가 끝나야만 조사를 재개한다는 조건은 확인되지 않았습니다. <a href="https://www.kyeongin.com/article/1759042">경인일보 · 건축계획 변경 요청</a> · <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 · 조사 설명</a></p></div></details>
+    <details class="acc"><summary>새 건축설계 입찰에 역 공간이 포함되나요?</summary><div class="body" style="padding-left:16px"><p>11월 보도에서는 경쟁입찰로 설계사를 선정하는 방향이 나왔습니다. 그러나 실제 입찰 공고와 과업 조건에 대합실·연결 통로가 어떻게 적힐지는 확인해야 합니다. 기존 설계 계약의 승계와 새 입찰을 두고 공공·민간 측의 입장도 다릅니다. <a href="https://www.kyeonggi.com/article/20261118580520">경기일보 · 설계 계약 쟁점</a> · <a href="#design">설계 계약 경위</a></p></div></details>
+    <details class="acc"><summary>B/C 1.02가 나왔으니 역 신설이 확정된 건가요?</summary><div class="body" style="padding-left:16px"><p>아닙니다. 기본 분석은 0.68입니다. 1.02는 활동인구를 높이는 안과 경사갱 제외를 함께 가정한 중간 시나리오입니다. 사업계획과 교통영향평가의 반영 여부를 확인해야 합니다. <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 · 0.68~1.02</a> · <a href="#bc">시나리오 비교</a></p></div></details>
+    <details class="acc"><summary>조사는 언제 재개되고 결과는 언제 나오나요?</summary><div class="body" style="padding-left:16px"><p>10월 시의회 답변에서 시장은 사업시행자와 협의해 조사를 재개할 예정이라고 했습니다. 재개일과 최종 결과 발표일은 그 답변에 제시되지 않았습니다. 일정은 역 조사 담당 부서에 확인해야 합니다. <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 · 재개 답변</a> · <a href="#help">담당 부서</a></p></div></details>
+    <details class="acc"><summary>판교동역과 백현마이스역의 B/C는 왜 다른가요?</summary><div class="body" style="padding-left:16px"><p>두 역은 반영한 개발 수요와 공사 조건이 다릅니다. 판교동역은 건설 중인 노선에 역을 추가하는 계획이고, 백현마이스역은 운행 중인 신분당선에 역을 추가하는 계획입니다. 판교동역에 검토한 개발 수요를 백현마이스역에도 같은 기준으로 반영했는지는 시나리오별 입력 자료로 확인해야 합니다. <a href="https://www.kyeongin.com/article/1769185">경인일보 · 판교동역 중간 분석</a> · <a href="#bc">두 역 비교</a></p></div></details>
+    <details class="acc"><summary>사업 지연은 공공과 민간 중 누구 책임인가요?</summary><div class="body" style="padding-left:16px"><p>공사는 민간의 자금조달 지연을 원인으로 봅니다. 민간은 설계·역 연결 공사 범위 등이 정해져야 사업비와 토지계약 조건을 확정할 수 있다는 입장입니다. 양측 주장만으로 책임을 단정할 수 없습니다. 자금조달 이행 여부, 토지계약 선행조건, 설계 입찰 공고를 각각 확인해야 합니다. <a href="https://www.isdc.co.kr/board/photo/boardPhotoView.asp?HiddenState=VIEW&amp;HiddenCode=2121&amp;HiddenBbsNo=3">도개공 입장문</a> · <a href="https://www.kyeonggi.com/article/20261118580526">경기일보 · 민간 측 입장</a></p></div></details>
     <details class="acc"><summary>역을 만드는 돈은 누가 내나요?</summary><div class="body" style="padding-left:16px"><p>운영 중인 노선에 역을 더하면 요청한 쪽이 건설비 전액을 냅니다(원인자부담). 추진이 확정되면 성남시가 부담하며 2천억~3천억 원으로 예상됐습니다. <a href="https://www.kyeongin.com/article/1692322">경인일보 2024-05-21</a></p></div></details>
-    <details class="acc"><summary>아레나(공연장)는 무슨 이야기인가요?</summary><div class="body" style="padding-left:16px"><p>컨벤션센터에 공연장을 넣어 방문객을 늘리면 B/C가 오를 수 있다는 안입니다. 시가 2026-02 공사에 긍정 검토를 요청했습니다. 중간 검토의 1.02는 아레나 공용에 원단위 변경과 경사갱 제외를 더한 값이라 아레나 하나의 효과는 아닙니다(<a href="#push">의견 탭</a>). 사업협약서에는 없고 규모도 정해지지 않았습니다. <a href="https://www.kyeonggi.com/article/20260223580430">경기일보 2026-02-23</a></p></div></details>
+    <details class="acc"><summary>아레나(공연장)는 무슨 이야기인가요?</summary><div class="body" style="padding-left:16px"><p>컨벤션센터에 공연장을 넣어 활동인구를 늘리는 방안입니다. 시가 2026-02 공사에 긍정 검토를 요청했습니다. 1.02는 아레나 하나의 효과가 아니라 원단위 변경과 경사갱 제외를 함께 가정한 값입니다. 시설의 규모와 반영 여부는 확정되지 않았습니다. <a href="https://www.kyeonggi.com/article/20260223580430">경기일보 · 검토 요청</a> · <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 · 1.02의 전제</a></p></div></details>
     <details class="acc"><summary>정치 싸움으로 번지면 어떡하나요?</summary><div class="body" style="padding-left:16px"><p>집행은 시장, 예산과 감사는 시의회 다수에 있어 양쪽이 다 필요합니다. 누구 탓인지보다 누구에게 무엇을 요청할지가 중요합니다.</p></div></details>
     <details class="acc"><summary>제가 할 수 있는 일은?</summary><div class="body" style="padding-left:16px"><p>기록이 남는 창구로 공식 답변을 받고, 지역구 의원에게 같은 근거로 질의를 요청해 주세요. 받은 답변을 출처와 함께 공유하면 다른 사람도 같은 근거로 움직일 수 있습니다.</p></div></details>
   </div>
@@ -1461,24 +1495,24 @@
       </ol>
 
       <div class="chain" aria-label="문제의 연결 고리">
-        <div class="ch root"><b>사업협약에 역이 없음</b><span>2023년부터 지적됨</span></div>
+        <div class="ch root"><b>사업협약에 역이 없음</b><span><a href="https://www.kyeonggi.com/article/20240228580325">경기일보 · 협약 내용 보도</a></span></div>
         <div class="ch-arrow">↓</div>
-        <div class="ch"><b>대합실 공간·연결 공사를 누가 맡을지 미정</b><span>민간: "역 연결 공사 미정이라 공사비 산정 불가"</span></div>
+        <div class="ch"><b>대합실 공간·연결 공사를 누가 맡을지 미정</b><span>민간은 역 연결 공사가 미정이라 공사비를 산정할 수 없다는 입장입니다. <a href="https://www.kyeonggi.com/article/20261118580526">경기일보</a></span></div>
         <div class="ch-arrow">↓</div>
-        <div class="ch"><b>PFV·AMC 이사회 2 : 2 교착</b><span>건축설계 발주가 1년 넘게 부결</span></div>
+        <div class="ch"><b>PFV·AMC 이사회 2 : 2 교착</b><span>건축설계 발주가 1년 넘게 부결. <a href="https://www.kyeonggi.com/article/20261118580520">경기일보 · 설계 계약 경위</a></span></div>
         <div class="ch-arrow">↓</div>
         <div class="ch"><b>대합실 위치와 활동인구가 확정되지 않음</b><span>지하주차장과 겹침, 수요 3만 명이 사업계획에 달림</span></div>
         <div class="ch-arrow">↓</div>
-        <div class="ch end"><b>역 조사 정지 · B/C 0.68</b><span>시는 "의견만 제시", 도개공은 "민간 자금 문제" → 역 일정의 공식 책임자가 없음. 공공 측 결정권은 시에 모임(<a href="#levers">아래</a>)</span></div>
+        <div class="ch end"><b>역 조사 정지 · B/C 0.68</b><span><a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록</a> · <a href="https://www.kyeonggi.com/article/20261118580520">시의 업무협의 입장</a> · <a href="https://www.isdc.co.kr/board/photo/boardPhotoView.asp?HiddenState=VIEW&amp;HiddenCode=2121&amp;HiddenBbsNo=3">도개공의 자금조달 입장</a> · <a href="#levers">시가 정할 수 있는 것</a></span></div>
       </div>
 
       <div class="op-grid">
         <div><h3>1. 역은 PFV 교착에 묶여 있습니다</h3>
           <p>역 조사가 멈춘 직접 이유는 건물 설계입니다. 그런데 설계 발주는 공공 2 : 민간 2 이사회에서 막혀 있습니다. 역 쪽에서 아무리 서둘러도 움직일 수 없는 구조입니다.</p></div>
         <div><h3>2. B/C도 같은 곳으로 돌아옵니다</h3>
-          <p>1.0을 넘으려면 활동인구가 약 3만 명 늘어야 합니다. 원단위를 높이든 아레나를 넣든 PFV의 결정과 교통영향평가 반영이 필요하고, 공사비를 줄이는 건물 지하 공용도 건물 설계가 정해져야 합니다. 결국 다시 PFV 합의로 돌아옵니다.</p></div>
+          <p>시는 활동인구가 약 3만 명 늘면 B/C 1.0을 넘을 것으로 가정했습니다. 원단위를 높이든 아레나를 넣든 PFV의 결정과 교통영향평가 반영이 필요하고, 공사비를 줄이는 건물 지하 공용도 건물 설계가 정해져야 합니다. 결국 다시 PFV 합의로 돌아옵니다. <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 · 국장 답변</a></p></div>
         <div><h3>3. 갈등은 정보 공백에서 시작됩니다</h3>
-          <p>2월에 멈춘 조사를 5월에 "진행 중"이라고 회신했고, 1.02는 대외비였습니다. 공식 정보가 어긋나니 추측과 편가르기가 그 빈자리를 채웁니다.</p></div>
+          <p>2월에 멈춘 조사를 5월에 "진행 중"이라고 회신했고, 1.02는 대외비였습니다. <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 · 시정질문</a> 공식 정보가 어긋나니 추측과 편가르기가 그 빈자리를 채웁니다.</p></div>
         <div><h3>4. 정치 공방은 다른 곳을 겨누고 있습니다</h3>
           <p>양당 모두 역을 지지한 기록이 있는데, 공방은 "누가 B/C를 부풀렸나"에 머뭅니다. 답이 나와도 역은 한 걸음도 나아가지 않습니다.</p></div>
       </div>
@@ -1587,9 +1621,9 @@
         <h3>아레나를 위에서 밀어붙이면 풀리나</h3>
         <p class="op-lead">"아레나를 넣으면 B/C가 넘는데, 위에서 밀어붙이지 않아 멈춰 있다"는 설명을 자주 듣습니다. 시의회 회의록(2026-10-30)과 보도로 세 부분을 나눠 보면 셋 다 그대로 받아들이기 어렵습니다. <span class="tag t-an">해석</span></p>
         <div class="qas">
-          <div class="qa"><div class="qa-q">아레나가 B/C 1을 넘기는 답인가</div><div class="qa-a bad">1.02는 아레나 하나의 효과가 아님. 시설을 넣는 결정과 교통영향평가 반영 전에는 기본 분석 0.68을 바꾸기 어려움</div><details><summary>근거 보기</summary><p>시는 1을 넘으려면 활동인구가 약 3만 명 늘어야 한다고 역산해 사업시행자에게 방법을 물었습니다. 참여사 한 곳이 개발계획은 그대로 두고 교통영향평가의 원단위(시설 규모당 이용자 수)를 높은 유사 사례로 바꾸고 아레나 공용을 더해 활동인구를 늘려 냈습니다. 여기에 경사갱을 빼는 공사비 절감까지 더한 시나리오가 1.02입니다. 국장은 이 활동인구를 확정하려면 교통영향평가 등 재검토가 필요하다고 했습니다. 투자평가지침도 확실한 사업만 기본 수요로 넣습니다. 공연장은 공연 날에만 사람이 몰려 연평균 활동인구가 약합니다(<a href="#alt">아래</a>)</p></details></div>
-          <div class="qa"><div class="qa-q">아레나 없이 1을 넘길 길은 없나</div><div class="qa-a">아레나와 별개로 교통영향평가를 다시 하는 길과 재건축 시나리오가 거론됨. 교통영향평가 변경 착수 여부와 시나리오 결과 시점을 물어야 함</div><details><summary>근거 보기</summary><p>시가 직접 이 길을 찾고 있다고 했습니다. 국장은 "B/C를 올리는 방법을 여러 시나리오로 분석하기 위해 우선 용역을 중지"했고, 분당 신도시와 예정된 개발계획을 반영한 경제성도 분석 중이며, 1이 넘을 "희망이 보이면" 후속 절차를 밟겠다고 했습니다. 안 되면 기존 철도 노선 연장 타당성조사에 넣거나 주변 민자사업과 묶는 방법도 검토한다고 했습니다. AMC 측은 2026-06 역을 넣어 계산하면 활동인구가 10만 명 이상이 돼 경제성을 확보할 수 있다는 결과를 냈고, 시는 이를 공식으로 입증하려면 교통영향평가를 바꿔야 한다고 했습니다(<a href="https://www.kyeongin.com/article/1766351">경인일보 06-29</a>). 비슷한 예로 판교동역은 중간 0.84에서 장래 개발계획(분당 재건축 등)을 시나리오로 넣어 1.0 이상이 됐고, 8호선 판교 연장은 백현마이스 개발수요를 넣어 0.76에서 1.03이 됐습니다</p></details></div>
-          <div class="qa"><div class="qa-q">위에서 밀어붙이지 않아 멈췄나</div><div class="qa-a">요청은 이미 있었고, 정지는 시의 선택. 실제로는 건물 설계를 기다리는 구조라 지시 하나로 풀리지 않음. 부서끼리 미루는 모습은 원인보다 증상에 가까움</div><details><summary>근거 보기</summary><p>시는 2026-02 컨벤션센터 아레나 검토를 도시개발공사에 요청했고, 공사는 2월 "고려하지 않는다", 4월 "협약서에 없다"고 답했습니다. 국장이 밝힌 역 조사 정지(2026-02-11) 이유는 셋입니다. 국가교통DB 수정본 반영, 건물 설계와 역사가 겹쳐 건물 지하 공용을 검토하려면 건축 계획이 필요한 점, B/C를 올릴 시나리오 분석입니다. 건축설계 발주는 PFV 이사회에서 세 번 막혔습니다</p></details></div>
+          <div class="qa"><div class="qa-q">아레나가 B/C 1을 넘기는 답인가</div><div class="qa-a bad">1.02는 아레나 하나의 효과가 아님. 시설을 넣는 결정과 교통영향평가 반영 전에는 기본 분석 0.68을 바꾸기 어려움</div><details><summary>근거 보기</summary><p>시는 활동인구가 약 3만 명 늘면 B/C 1.0을 넘을 것으로 가정하고, 사업시행자에게 활동인구를 늘릴 방법을 물었습니다. 참여사 한 곳이 개발계획은 그대로 두고 교통영향평가의 원단위(시설 규모당 이용자 수)를 높은 유사 사례로 바꾸고 아레나 공용을 더해 활동인구를 늘려 냈습니다. 여기에 경사갱을 빼는 공사비 절감까지 더한 시나리오가 1.02입니다. 국장은 이 활동인구를 확정하려면 교통영향평가 등 재검토가 필요하다고 했습니다. 투자평가지침도 확실한 사업만 기본 수요로 넣습니다. 공연장은 공연 날에만 사람이 몰려 연평균 활동인구가 약합니다(<a href="#alt">아래</a>)</p><div class="src"><a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 · 활동인구와 B/C</a> · <a href="https://www.codil.or.kr/filebank/files/202209/helpdesk/BBS_202209061151471492.pdf?atchFileId=FILE_000000000009664&amp;fileSn=1">투자평가지침 2.3.5절</a></div></details></div>
+          <div class="qa"><div class="qa-q">아레나 없이 1을 넘길 길은 없나</div><div class="qa-a">아레나와 별개로 교통영향평가를 다시 하는 길과 재건축 시나리오가 거론됨. 교통영향평가 변경 착수 여부와 시나리오 결과 시점을 물어야 함</div><details><summary>근거 보기</summary><p>시가 직접 이 길을 찾고 있다고 했습니다. 국장은 "B/C를 올리는 방법을 여러 시나리오로 분석하기 위해 우선 용역을 중지"했고, 분당 신도시와 예정된 개발계획을 반영한 경제성도 분석 중이며, 1이 넘을 "희망이 보이면" 후속 절차를 밟겠다고 했습니다. 안 되면 기존 철도 노선 연장 타당성조사에 넣거나 주변 민자사업과 묶는 방법도 검토한다고 했습니다. AMC 측은 2026-06 역을 넣어 계산하면 활동인구가 10만 명 이상이 돼 경제성을 확보할 수 있다는 결과를 냈고, 시는 이를 공식으로 입증하려면 교통영향평가를 바꿔야 한다고 했습니다(<a href="https://www.kyeongin.com/article/1766351">경인일보 06-29</a>). 비슷한 예로 판교동역은 중간 0.84에서 장래 개발계획(분당 재건축 등)을 시나리오로 넣어 1.0 이상이 됐고, 8호선 판교 연장은 백현마이스 개발수요를 넣어 0.76에서 1.03이 됐습니다</p><div class="src"><a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 · 국장 답변</a> · <a href="https://www.kyeongin.com/article/1773717">판교동역 경인일보</a> · <a href="https://kyeonggi.com/article/20251230580293">8호선 경기일보</a></div></details></div>
+          <div class="qa"><div class="qa-q">위에서 밀어붙이지 않아 멈췄나</div><div class="qa-a">요청은 이미 있었고, 정지는 시의 선택. 실제로는 건물 설계를 기다리는 구조라 지시 하나로 풀리지 않음. 부서끼리 미루는 모습은 원인보다 증상에 가까움</div><details><summary>근거 보기</summary><p>시는 2026-02 컨벤션센터 아레나 검토를 도시개발공사에 요청했고, 공사는 2월 "고려하지 않는다", 4월 "협약서에 없다"고 답했습니다. 국장이 밝힌 역 조사 정지(2026-02-11) 이유는 셋입니다. 국가교통DB 수정본 반영, 건물 설계와 역사가 겹쳐 건물 지하 공용을 검토하려면 건축 계획이 필요한 점, B/C를 올릴 시나리오 분석입니다. 건축설계 발주는 PFV 이사회에서 세 번 막혔습니다</p><div class="src"><a href="https://www.kyeonggi.com/article/20260223580430">아레나 검토 요청 보도</a> · <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 · 조사 정지 경위</a> · <a href="https://www.kyeonggi.com/article/20261118580520">설계 안건 부결 보도</a></div></details></div>
         </div>
         <p style="margin:14px 0 0"><b>그래서 "아레나를 하라"보다 이 셋을 묻는 편이 낫다고 봅니다.</b></p>
         <ul class="tight">
@@ -1604,9 +1638,9 @@
         <h3>아레나를 넣으면 개발계획을 바꿔야 하나</h3>
         <p class="op-lead">"컨벤션을 공연도 하는 하이브리드형으로 지으면 개발계획 변경이 아니다"라는 주장이 있습니다. 법령 원문과 맞춰 보면 <b>개발계획 변경이 걸림돌이라는 말은 근거가 약합니다.</b> 실제 관문은 다른 곳에 있습니다. <span class="tag t-an">해석</span></p>
         <div class="qas">
-          <div class="qa"><div class="qa-q">면적·용적률이 그대로면 변경 대상이 아니다</div><div class="qa-a">전시컨벤션 블록의 용도·면적·용적률을 그대로 두고 공연 기능을 넣으면 위 항목에 걸리지 않음. 문화시설계획을 고치더라도 경미한 변경으로 볼 여지가 큼</div><details><summary>근거 보기</summary><p>도시개발법 시행령 제7조는 개발계획을 바꿀 때 "경미한 변경이 아닌 경우"만 열거합니다. 구역 면적 변경, 12m 이상 도로 신설·폐지, 기반시설 면적 10%(공원·녹지 5%) 이상 증감, 수용예정인구 10% 이상 증감, 용적률 5% 이상 증가, 토지이용계획 용도별 면적 10% 이상 증감(1천㎡ 이상) 등입니다. 개발계획에는 "전시장·공연장 등의 문화시설계획"도 들어갑니다(제8조)</p></details></div>
-          <div class="qa"><div class="qa-q">공연장은 MICE 시설 체계 안에 있다</div><div class="qa-a">공연과 회의를 한 시설에서 할 수 있다는 근거는 됨. 다만 이 법은 국제회의시설을 분류하는 법이고, 개발계획 변경 여부는 도시개발법이 정하므로 직접 근거는 아님</div><details><summary>근거 보기</summary><p>국제회의산업법 시행령 제3조 제3항은 호텔연회장·공연장·체육관 등이 200명 이상 대회의실과 30명 이상 중·소회의실 3실 이상을 갖추면 "준회의시설"로 봅니다. 제4조는 500석 이상 공연장을 국제회의집적시설에 넣습니다</p></details></div>
-          <div class="qa"><div class="qa-q">그러니 협의만 하면 된다</div><div class="qa-a bad">법 절차보다 결정이 관문. 도개공은 "협약서에 없다"고 했고, 결정하는 PFV 이사회는 2 : 2로 설계 계약도 1년 넘게 못 정함</div><details><summary>근거 보기</summary><p>남는 절차가 있습니다. 지구단위계획의 허용 용도(공개 자료로 확인 못 함), 실시계획 변경(도시개발법 제17조, 경미한지는 시행규칙 기준), 교통영향평가 변경 여부. 시는 아레나 활동인구가 B/C 기본 수요로 들어가려면 교통영향평가 등으로 다시 검토해야 한다고 했습니다</p></details></div>
+          <div class="qa"><div class="qa-q">면적·용적률이 그대로면 변경 대상이 아니다</div><div class="qa-a">전시컨벤션 블록의 용도·면적·용적률을 그대로 두고 공연 기능을 넣으면 위 항목에 걸리지 않음. 문화시설계획을 고치더라도 경미한 변경으로 볼 여지가 큼</div><details><summary>근거 보기</summary><p>도시개발법 시행령 제7조는 개발계획을 바꿀 때 "경미한 변경이 아닌 경우"만 열거합니다. 구역 면적 변경, 12m 이상 도로 신설·폐지, 기반시설 면적 10%(공원·녹지 5%) 이상 증감, 수용예정인구 10% 이상 증감, 용적률 5% 이상 증가, 토지이용계획 용도별 면적 10% 이상 증감(1천㎡ 이상) 등입니다. 개발계획에는 "전시장·공연장 등의 문화시설계획"도 들어갑니다(제8조)</p><div class="src"><a href="https://www.law.go.kr/법령/도시개발법시행령">도시개발법 시행령 제7조·제8조</a></div></details></div>
+          <div class="qa"><div class="qa-q">공연장은 MICE 시설 체계 안에 있다</div><div class="qa-a">공연과 회의를 한 시설에서 할 수 있다는 근거는 됨. 다만 이 법은 국제회의시설을 분류하는 법이고, 개발계획 변경 여부는 도시개발법이 정하므로 직접 근거는 아님</div><details><summary>근거 보기</summary><p>국제회의산업법 시행령 제3조 제3항은 호텔연회장·공연장·체육관 등이 200명 이상 대회의실과 30명 이상 중·소회의실 3실 이상을 갖추면 "준회의시설"로 봅니다. 제4조는 500석 이상 공연장을 국제회의집적시설에 넣습니다</p><div class="src"><a href="https://www.law.go.kr/법령/국제회의산업육성에관한법률시행령">국제회의산업법 시행령 제3조·제4조</a></div></details></div>
+          <div class="qa"><div class="qa-q">그러니 협의만 하면 된다</div><div class="qa-a bad">법 절차보다 결정이 관문. 도개공은 "협약서에 없다"고 했고, 결정하는 PFV 이사회는 2 : 2로 설계 계약도 1년 넘게 못 정함</div><details><summary>근거 보기</summary><p>남는 절차가 있습니다. 지구단위계획의 허용 용도(공개 자료로 확인 못 함), 실시계획 변경(도시개발법 제17조, 경미한지는 시행규칙 기준), 교통영향평가 변경 여부. 시는 아레나 활동인구가 B/C 기본 수요로 들어가려면 교통영향평가 등으로 다시 검토해야 한다고 했습니다</p><div class="src"><a href="https://www.law.go.kr/법령/도시개발법">도시개발법 제17조</a> · <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 · 교통영향평가</a></div></details></div>
         </div>
         <ul class="tight" style="margin-top:12px">
           <li><b>그래서 이 주장의 쓸모는</b> "개발계획을 바꿔야 해서 안 된다"는 반론을 막는 데 있습니다. 하이브리드형이면 법 절차가 크게 늘지 않으니, 남은 것은 공공과 민간이 하기로 정하는 일입니다.</li>
@@ -1633,12 +1667,12 @@
         <div class="cmp-wrap" style="margin-top:6px"><table class="cmp stack">
           <thead><tr><th>형태</th><th>사례에서 확인된 것</th><th>이 부지에서</th><th>걸리는 점</th></tr></thead>
           <tbody>
-            <tr><th>공원 야간 정원</th><td data-l="사례">팀랩 보태니컬 가든 오사카. 시립 식물원에서 2022-07부터 야간에만 운영, 2024년도 약 32만 명. 오사카시가 공원 지정관리(2021~2041)에 묶어 맡김</td><td data-l="이 부지에서">근린공원·탄천을 큰 건물 없이 밤의 볼거리로</td><td data-l="걸리는 점">탄천 생태와 북동쪽 주거지의 빛. 오사카도 야생 조류 영향을 따로 점검</td></tr>
-            <tr><th>물·빛 몰입 전시</th><td data-l="사례">팀랩 플래닛 도쿄. 무릎 깊이 물을 걷는 전시로 1년(2023-04~2024-03) 250만 명, 기네스 기록. 기간 한정으로 열어 2027년까지 연장. 국내엔 아르떼뮤지엄 4곳</td><td data-l="이 부지에서">컨벤션·복합 블록 안에서 낮에도 운영</td><td class="bad" data-l="걸리는 점">재방문이 줄어듦. 라스베이거스 몰입 시설이 2024~2026년 잇따라 닫음</td></tr>
-            <tr><th>관람차·전망</th><td data-l="사례">런던아이 연평균 약 350만 명, 2024년 존치 승인. 싱가포르 플라이어는 2013년 법정관리 후 헐값 매각. 서울 트윈아이는 사업비 4천억 → 1조 871억 원으로 늘고 적격성 조사가 2년 넘게 진행 중</td><td data-l="이 부지에서">탄천·판교 야경. 소음이 거의 없음</td><td class="bad" data-l="걸리는 점">성패가 크게 갈림. 클수록 위험</td></tr>
-            <tr><th>미디어 파사드</th><td data-l="사례">코엑스 WAVE(2020, 디스트릭트). 코엑스 일대(2016), 명동·광화문·해운대(2023)가 옥외광고물 자유표시구역</td><td data-l="이 부지에서">경부고속도로 쪽 면. 광고 수입으로 운영비를 충당</td><td data-l="걸리는 점">구역 지정은 경기도가 신청하고 행안부가 정함</td></tr>
-            <tr><th>실내 워터파크 호텔</th><td data-l="사례">롯데워터파크 김해(2014) + 호텔 직결(2025). 인스파이어 스플래시 베이는 카지노 리조트라 비교에 한계</td><td data-l="이 부지에서">관광숙박 블록. 잡월드와 같은 가족 수요</td><td data-l="걸리는 점">호텔 사업자의 투자가 있어야 함</td></tr>
-            <tr><th>롤러코스터</th><td data-l="사례">라스베이거스 호텔 놀이기구는 카지노의 손님 끌기용</td><td data-l="이 부지에서">카지노가 없어 입장료로 운영비를 내야 함</td><td class="bad" data-l="걸리는 점">주거지 소음. 관광진흥법상 테마파크업 허가. 에버랜드·롯데월드와 경쟁</td></tr>
+            <tr><th>공원 야간 정원</th><td data-l="사례">팀랩 보태니컬 가든 오사카. 시립 식물원에서 2022-07부터 야간에만 운영, 2024년도 약 32만 명. 오사카시가 공원 지정관리(2021~2041)에 묶어 맡김 <span class="src"><a href="https://www.city.osaka.lg.jp/kensetsu/cmsfiles/contents/0000457/457892/R6kouenhokokuNagai.pdf">오사카시 운영 보고서</a></span></td><td data-l="이 부지에서">근린공원·탄천을 큰 건물 없이 밤의 볼거리로</td><td data-l="걸리는 점">탄천 생태와 북동쪽 주거지의 빛. 오사카도 야생 조류 영향을 따로 점검</td></tr>
+            <tr><th>물·빛 몰입 전시</th><td data-l="사례">팀랩 플래닛 도쿄. 무릎 깊이 물을 걷는 전시로 1년(2023-04~2024-03) 250만 명, 기네스 기록. 기간 한정으로 열어 2027년까지 연장. 국내엔 아르떼뮤지엄 4곳 <span class="src"><a href="https://www.teamlab.art/press/blooloop240715/">teamLab · 방문객 기록</a> · <a href="https://www.tcvb.or.jp/jp/forum/077e2db0c7a4f7f7b437d53e7a7b6f50.pdf">도쿄 관광재단 · 운영 연장</a></span></td><td data-l="이 부지에서">컨벤션·복합 블록 안에서 낮에도 운영</td><td class="bad" data-l="걸리는 점">재방문이 줄어듦. 라스베이거스 몰입 시설이 2024~2026년 잇따라 닫음</td></tr>
+            <tr><th>관람차·전망</th><td data-l="사례">런던아이 연평균 약 350만 명, 2024년 존치 승인. 싱가포르 플라이어는 2013년 법정관리 후 헐값 매각. 서울 트윈아이는 사업비 4천억 → 1조 871억 원으로 늘고 적격성 조사가 2년 넘게 진행 중 <span class="src"><a href="https://www.londoneye.com/our-company/news/merlin-celebrates-london-eye-permanent/">런던아이 존치 발표</a> · <a href="https://sg.news.yahoo.com/troubled-singapore-observation-wheel-bought-112-mn-100724649.html">싱가포르 플라이어 매각 보도</a> · <a href="https://news.tf.co.kr/read/life/2383432.htm">서울 트윈아이 보도</a></span></td><td data-l="이 부지에서">탄천·판교 야경. 소음이 거의 없음</td><td class="bad" data-l="걸리는 점">성패가 크게 갈림. 클수록 위험</td></tr>
+            <tr><th>미디어 파사드</th><td data-l="사례">코엑스 WAVE(2020, 디스트릭트). 코엑스 일대(2016), 명동·광화문·해운대(2023)가 옥외광고물 자유표시구역 <span class="src"><a href="https://www.fnnews.com/news/202006290615410224">코엑스 WAVE 보도</a> · <a href="https://www.newsis.com/view/NISX20231228_0002573789">자유표시구역 보도</a></span></td><td data-l="이 부지에서">경부고속도로 쪽 면. 광고 수입으로 운영비를 충당</td><td data-l="걸리는 점">구역 지정은 경기도가 신청하고 행안부가 정함</td></tr>
+            <tr><th>실내 워터파크 호텔</th><td data-l="사례">롯데워터파크 김해(2014) + 호텔 직결(2025). 인스파이어 스플래시 베이는 카지노 리조트라 비교에 한계 <span class="src"><a href="https://biz.newdaily.co.kr/site/data/html/2025/05/08/2025050800283.html">김해 호텔 직결 보도</a></span></td><td data-l="이 부지에서">관광숙박 블록. 잡월드와 같은 가족 수요</td><td data-l="걸리는 점">호텔 사업자의 투자가 있어야 함</td></tr>
+            <tr><th>롤러코스터</th><td data-l="사례">라스베이거스 호텔 놀이기구는 카지노의 손님 끌기용</td><td data-l="이 부지에서">카지노가 없어 입장료로 운영비를 내야 함</td><td class="bad" data-l="걸리는 점">주거지 소음. 관광진흥법상 테마파크업 허가. 에버랜드·롯데월드와 경쟁 <a href="https://www.law.go.kr/법령/관광진흥법시행령">관광진흥법 시행령 제2조</a></td></tr>
           </tbody>
         </table></div>
 
@@ -1682,20 +1716,20 @@
   const TRACKS = {
     dev: [
       ['done', '사업자 선정', '2023-05 메리츠증권 컨소시엄이 우선협상대상자로 선정됐습니다.'],
-      ['done', '실시계획인가', '2026-01-30 고시. 공사 완료 목표는 2030-10입니다(시 보도자료).'],
-      ['stop', '건축설계', '설계 계약 안건이 PFV·AMC 이사회에서 세 번 부결됐습니다(2025-10, 2026-04, 2026-08). 560억 원 규모 경쟁입찰로 가기로 했다는 보도가 있습니다(경기일보 11-18).'],
-      ['stop', '토지계약·자금', '약 5,500억 원. 계약 조건이 갖춰졌는지를 두고 공공과 민간이 맞서 있습니다. 도개공은 11-25 세 번째 자금조달 요구 공문을 보냈습니다.'],
+      ['done', '실시계획인가', '2026-01-30 고시. 공사 완료 목표는 2030-10입니다.', [['성남시 보도자료', 'https://www.seongnam.go.kr/bbs010501/379666']]],
+      ['stop', '건축설계', '설계 계약 안건이 PFV·AMC 이사회에서 세 번 부결됐습니다(2025-10, 2026-04, 2026-08). 560억 원 규모 경쟁입찰로 가기로 했다는 보도가 있습니다.', [['경기일보 11-18', 'https://www.kyeonggi.com/article/20261118580520']]],
+      ['stop', '토지계약·자금', '약 5,500억 원. 계약 조건이 갖춰졌는지를 두고 공공과 민간이 맞서 있습니다. 도개공은 11-25 세 번째 자금조달 요구 공문을 보냈습니다.', [['경기일보 11-18', 'https://www.kyeonggi.com/article/20261118580526'], ['도개공 입장문', 'https://www.isdc.co.kr/board/photo/boardPhotoView.asp?HiddenState=VIEW&HiddenCode=2121&HiddenBbsNo=3']]],
       ['todo', '착공', '당초 2026년 상반기 계획이었습니다.'],
       ['todo', '준공', '2030~2031년 목표(자료마다 다름).']
     ],
     rail: [
-      ['done', '조사 착수', '2024-12-24 사전타당성조사 착수보고회.'],
-      ['done', '중간보고', '2025-06-25. 시 관계자는 이후 기술·안전성은 "가능하다는 판단"이라고 설명했습니다(2025-12).'],
-      ['stop', '조사 정지', '2026-02-11부터. 지하주차장과 대합실 자리가 겹친다는 이유입니다. 시장은 10-30 "조속한 시일 내 재개 예정"이라고만 답했습니다.'],
-      ['todo', '교통영향평가 변경', '컨벤션 구역 활동인구를 역 수요로 공식 반영하려는 절차. 시가 2026-06에 밝힌 계획입니다.'],
-      ['todo', 'B/C 1.0', '기본 분석 0.68. 국장은 "활동 인구가 한 3만 정도가 추가되면 B/C가 1이 넘을 것"이라고 했습니다.'],
-      ['todo', '국토부 건의', '국가철도공단·신분당선㈜ 협의 포함. 민간 운영 노선이라 운영사 협조가 필요하다는 보도가 있습니다.'],
-      ['todo', '설계·공사', '원인자부담: 성남시가 건설비 전액 부담(2천억~3천억 원 예상, 2024 보도). 운행 중 터널을 넓히는 방식은 국내 선례가 없습니다.'],
+      ['done', '조사 착수', '2024-12-24 사전타당성조사 착수보고회.', [['성남시 보도자료', 'https://www.seongnam.go.kr/bbs010501/366849']]],
+      ['done', '중간보고', '2025-06-25. 시 관계자는 이후 기술·안전성은 "가능하다는 판단"이라고 설명했습니다(2025-12).', [['성남시 중간보고회', 'https://www.seongnam.go.kr/bbs010501/372301'], ['경인일보 2025-12-08', 'https://www.kyeongin.com/article/1756102']]],
+      ['stop', '조사 정지', '2026-02-11부터. 지하주차장과 대합실 자리가 겹친다는 설명이 나왔습니다. 시장은 10-30 사업시행자와 협의해 조속히 재개할 예정이라고 답했습니다.', [['경인일보 02-12', 'https://www.kyeongin.com/article/1759042'], ['시의회 회의록 10-30', MINUTES]]],
+      ['todo', '교통영향평가 변경', '컨벤션 구역 활동인구를 역 수요로 공식 반영하려는 절차. 시가 2026-06에 밝힌 계획입니다.', [['경인일보 06-29', 'https://www.kyeongin.com/article/1766351']]],
+      ['todo', 'B/C 1.0', '기본 분석은 0.68입니다. 국장은 활동인구가 약 3만 명 늘면 B/C 1.0을 넘을 것으로 가정했다고 설명했습니다.', [['시의회 회의록 10-30', MINUTES]]],
+      ['todo', '국토부 건의', '국가철도공단·신분당선㈜ 협의 포함. 민간 운영 노선이라 운영사 협조가 필요하다는 보도가 있습니다.', [['경기일보 2025-09-20', 'https://www.kyeonggi.com/article/20250918580215']]],
+      ['todo', '설계·공사', '원인자부담: 성남시가 건설비 전액 부담(2천억~3천억 원 예상, 2024 보도). 운행 중 터널을 넓히는 방식은 국내 선례가 없다고 보도됐습니다.', [['경인일보 2024-05-21', 'https://www.kyeongin.com/article/1692322'], ['경기일보 2025-09-20', 'https://www.kyeonggi.com/article/20250918580215']]],
       ['todo', '개통', '공식 일정이 없습니다.']
     ]
   };
@@ -1705,7 +1739,8 @@
       `<button class="step ${st}" data-i="${i}" aria-pressed="false"><span class="d">${st === 'done' ? '<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>' : st === 'stop' ? '<svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>' : i + 1}</span><span class="l">${esc(l)}</span></button>`).join('');
     const show = i => {
       $$('.step', el).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
-      out.innerHTML = `<b>${i + 1}. ${esc(steps[i][1])}</b>${esc(steps[i][2])}`;
+      const [, label, description, sources] = steps[i];
+      out.innerHTML = `<b>${i + 1}. ${esc(label)}</b>${esc(description)}${sources ? `<div class="src">${links(sources)}</div>` : ''}`;
     };
     el.addEventListener('click', e => { const b = e.target.closest('.step'); if (b) show(+b.dataset.i); });
     show(steps.findIndex(s => s[0] === 'stop'));
